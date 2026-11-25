@@ -1,0 +1,3 @@
+import Link from './Link.jsx'
+
+export default function JobCard({job,onApply}){return <article className="jobCard"><div className="jobCardTop"><span className="jobDepartment">{job.department}</span><span className="jobType">{job.type}</span></div><h3>{job.title}</h3><p>{job.summary}</p><div className="jobMeta"><span>⌖ {job.location}</span><span>◷ {job.experience}</span></div><div className="jobCardActions"><Link className="btn outline" to={`/careers/jobs/${job.slug}`}>View details</Link>{onApply?<button className="btn" type="button" onClick={()=>onApply(job)}>Apply now</button>:<Link className="btn" to={`/careers/jobs/${job.slug}`}>Apply now</Link>}</div></article>}
