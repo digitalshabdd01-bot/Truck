@@ -1,3 +1,4 @@
+import {useEffect, useRef} from 'react'
 import Heading from '../components/Heading.jsx'
 
 const freightServices = [
@@ -9,13 +10,34 @@ const freightServices = [
 ]
 
 export default function About() {
-  return <>
+  const pageRef = useRef(null)
+
+  useEffect(() => {
+    const page = pageRef.current
+    if (!page || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const elements = page.querySelectorAll('[data-reveal]')
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('reveal-pending')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, {threshold: 0.1})
+    elements.forEach(element => {
+      if (element.getBoundingClientRect().top >= window.innerHeight) element.classList.add('reveal-pending')
+      observer.observe(element)
+    })
+    return () => observer.disconnect()
+  }, [])
+
+  return <div ref={pageRef}>
     <Heading tag="About / Our approach" title="Built for the road ahead.">A transportation company focused on clear communication, careful planning and people.</Heading>
 
     <section className="section wrap about-capabilities" aria-labelledby="about-capabilities-title">
       <div className="eyebrow">Our capabilities</div>
       <h2 id="about-capabilities-title">More ways to keep freight moving.</h2>
-      <div className="about-feature">
+      <div className="about-feature" data-reveal>
         <div className="about-photo about-photo-truck"><img src="/images/pillars-truck.webp" alt="Pillars Transport truck on the road" /></div>
         <div className="about-copy">
           <div className="eyebrow">Transportation</div>
@@ -23,7 +45,7 @@ export default function About() {
           <p>We have a robust network of carriers alongside our own fleet of trucks, ready to serve your transportation needs. From dry vans and reefers to specialized equipment such as flatbeds, container chassis and smaller trucks for residential deliveries, we serve Canada coast to coast and various states in the US.</p>
         </div>
       </div>
-      <div className="about-feature about-feature-reverse">
+      <div className="about-feature about-feature-reverse" data-reveal>
         <div className="about-photo about-photo-warehouse"><img src="/images/warehouse-distribution.webp" alt="Warehouse and distribution center with loading docks" /></div>
         <div className="about-copy">
           <div className="eyebrow">Storage &amp; distribution</div>
@@ -38,7 +60,7 @@ export default function About() {
         <div className="eyebrow">Freight solutions</div>
         <h2 id="about-services-title">The right solution for every load.</h2>
         <div className="about-services-grid">{freightServices.map(([name, description], index) =>
-          <article className="about-service" key={name}>
+          <article className="about-service" data-reveal key={name}>
             <span className="about-service-number">{String(index + 1).padStart(2, '0')}</span>
             <h3>{name}</h3><p>{description}</p>
           </article>
@@ -46,7 +68,7 @@ export default function About() {
       </div>
     </section>
 
-    <section className="section wrap"><h2>Our guiding principles</h2><div className="grid">{['Safety first','Clear communication','Accountability'].map(t=><article className="tile" key={t}><h3>{t}</h3><p>A principle that guides the way freight should be handled.</p></article>)}</div></section>
+    <section className="section wrap" data-reveal><h2>Our guiding principles</h2><div className="grid">{['Safety first','Clear communication','Accountability'].map(t=><article className="tile" key={t}><h3>{t}</h3><p>A principle that guides the way freight should be handled.</p></article>)}</div></section>
     <style>{`
       .about-photo { position: relative; overflow: hidden; width: 100%; border-radius: 4px; box-shadow: 0 12px 30px #07176420; }
       .about-photo img { display: block; width: 100%; height: auto; }
@@ -70,9 +92,8 @@ export default function About() {
       .about-service h3 { margin: 12px 0; font-size: 19px; }
       .about-service p { color: #fff3f3; font-size: 14px; line-height: 1.7; }
       @media (prefers-reduced-motion: no-preference) {
-        .about-feature, .about-service { animation: about-enter .65s ease both; }
-        .about-feature-reverse { animation-delay: .15s; }
-        @keyframes about-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+        [data-reveal] { transition: opacity .65s ease, transform .65s ease; }
+        [data-reveal].reveal-pending { opacity: 0; transform: translateY(28px); }
       }
       @media (max-width: 900px) { .about-services-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
       @media (max-width: 700px) {
@@ -84,5 +105,5 @@ export default function About() {
       @media (max-width: 450px) { .about-services-grid { grid-template-columns: 1fr; } }
       @media (prefers-reduced-motion: reduce) { .about-service { transition: none; } .about-service:hover { transform: none; } }
     `}</style>
-  </>
+  </div>
 }
