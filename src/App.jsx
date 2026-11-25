@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react'
 import './App.css'
+import './logo.css'
 const pages=[['/','Home'],['/about','About'],['/services','Services'],['/careers','Careers'],['/contact-us','Contact']]
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
