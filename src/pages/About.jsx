@@ -16,7 +16,7 @@ export default function About() {
       <div className="eyebrow">Our capabilities</div>
       <h2 id="about-capabilities-title">More ways to keep freight moving.</h2>
       <div className="about-feature">
-        <div className="about-graphic" aria-hidden="true"><span>01</span><strong>On the road</strong><div className="about-rule" /><small>FLEET + CARRIER NETWORK</small></div>
+        <div className="about-photo about-photo-truck"><img src="/images/about-reference.webp" alt="Pillars Transport truck on the road" /></div>
         <div className="about-copy">
           <div className="eyebrow">Transportation</div>
           <h3>Asset-Based Logistics</h3>
@@ -24,7 +24,7 @@ export default function About() {
         </div>
       </div>
       <div className="about-feature about-feature-reverse">
-        <div className="about-graphic" aria-hidden="true"><span>02</span><strong>Beyond the road</strong><div className="about-rule" /><small>WAREHOUSING + DISTRIBUTION</small></div>
+        <div className="about-photo about-photo-warehouse"><img src="/images/about-reference.webp" alt="Warehouse and distribution center with loading docks" /></div>
         <div className="about-copy">
           <div className="eyebrow">Storage &amp; distribution</div>
           <h3>Warehouse and Distribution Centers</h3>
@@ -48,10 +48,16 @@ export default function About() {
 
     <section className="section wrap"><h2>Our guiding principles</h2><div className="grid">{['Safety first','Clear communication','Accountability'].map(t=><article className="tile" key={t}><h3>{t}</h3><p>A principle that guides the way freight should be handled.</p></article>)}</div></section>
     <style>{`
+      .about-photo { position: relative; overflow: hidden; width: 100%; border-radius: 4px; box-shadow: 0 12px 30px #07176420; }
+      .about-photo img { position: absolute; max-width: none; height: auto; }
+      .about-photo-truck { aspect-ratio: 246 / 169; }
+      .about-photo-truck img { width: 292.683%; left: -25.61%; top: -16.57%; }
+      .about-photo-warehouse { aspect-ratio: 226 / 240; }
+      .about-photo-warehouse img { width: 318.584%; left: -150.44%; top: -117.5%; }
       .about-capabilities > h2 { max-width: 760px; margin-bottom: 48px; }
       .about-feature { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(28px, 6vw, 78px); margin: 0 0 68px; }
       .about-feature:last-child { margin-bottom: 0; }
-      .about-feature-reverse .about-graphic { order: 2; }
+      .about-feature-reverse .about-photo { order: 2; }
       .about-copy p { color: var(--muted); line-height: 1.8; max-width: 560px; }
       .about-copy h3 { color: var(--ink); font-size: clamp(26px, 3vw, 38px); }
       .about-graphic { min-height: 280px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(28px, 5vw, 60px); background: linear-gradient(130deg,#050e43,#1a3287); color: white; overflow: hidden; }
@@ -75,7 +81,7 @@ export default function About() {
       @media (max-width: 900px) { .about-services-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
       @media (max-width: 700px) {
         .about-feature { grid-template-columns: 1fr; gap: 24px; margin-bottom: 48px; }
-        .about-feature-reverse .about-graphic { order: 0; }
+        .about-feature-reverse .about-photo { order: 0; }
         .about-graphic { min-height: 220px; }
         .about-services { padding: 48px 0; }
       }
