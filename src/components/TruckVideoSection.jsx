@@ -38,7 +38,7 @@ export default function TruckVideoSection(){
   return <section ref={sectionRef} className="pt-video-story" aria-labelledby="pt-video-title">
     <div className="pt-video-sticky">
       <img className="pt-video-poster" src={import.meta.env.BASE_URL+'images/about-road-truck.webp'} alt="" />
-      {!failed&&<video ref={videoRef} className="pt-video-film" src={import.meta.env.BASE_URL+'videos/truck-moving.mp4'} muted loop playsInline preload="none" aria-hidden="true" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>{setFailed(true);setPlaying(false)}}/>}
+      {!failed&&<video ref={videoRef} className="pt-video-film" src={import.meta.env.BASE_URL+'videos/truck-moving-side.mp4'} muted loop playsInline preload="none" aria-hidden="true" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>{setFailed(true);setPlaying(false)}}/>}
       <div className="pt-video-shade"/>
       {!failed&&<button className="pt-video-control" type="button" onClick={()=>setWantsPlayback(playing?false:true)}>{playing?'Pause background video':'Play background video'} <span aria-hidden="true">{playing?'Ⅱ':'▶'}</span></button>}
     </div>

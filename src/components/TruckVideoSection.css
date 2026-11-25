@@ -1,7 +1,7 @@
 .pt-video-story{--video-height:clamp(400px,65svh,480px);position:relative;background:#08182e;color:white}
 .pt-video-sticky{position:sticky;top:0;height:var(--video-height);isolation:isolate}
 .pt-video-poster,.pt-video-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
-.pt-video-shade{position:absolute;inset:0;background:linear-gradient(90deg,#040e25e8,#040e2570 65%,#040e2520)}
+.pt-video-shade{position:absolute;inset:0;background:linear-gradient(90deg,#040e25f2,#040e2599 65%,#040e254d)}
 .pt-video-story-content{position:relative;z-index:1;margin-top:calc(-1 * var(--video-height));padding-top:50px;padding-bottom:100px;min-height:calc(var(--video-height) + 320px);gap:110px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
 .pt-video-panel{max-width:620px}.pt-video-panel h2{font-size:clamp(34px,4.2vw,56px);line-height:1.04;color:white;margin:14px 0 22px}.pt-video-panel h3{font-size:clamp(28px,3.4vw,42px);color:white}
 .pt-video-panel p{max-width:510px;color:#edf2ff;line-height:1.7;font-size:17px;margin:0 0 24px}
@@ -9,5 +9,7 @@
 .pt-video-panel a{pointer-events:auto}.pt-video-phone{display:inline-flex;gap:15px;font-weight:800;border-bottom:2px solid #f23a45;padding-bottom:6px}
 .pt-video-control{position:absolute;z-index:3;right:4%;bottom:22px;border:1px solid #ffffff99;color:white;background:#08182ed9;border-radius:4px;padding:10px 15px;min-height:44px;display:flex;gap:12px;align-items:center;font:inherit;font-size:12px;cursor:pointer}
 .pt-video-control:hover{background:#152e53}.pt-video-control:focus-visible,.pt-video-panel a:focus-visible{outline:3px solid #ff7777;outline-offset:5px}
-@media(max-width:650px){.pt-video-story-content{padding-top:38px;padding-bottom:90px;min-height:calc(var(--video-height) + 260px);gap:90px}.pt-video-panel p{font-size:15px}.pt-video-shade{background:#040e259c}.pt-video-control{right:4%;bottom:15px}}
+@media(max-width:650px){.pt-video-story-content{padding-top:38px;padding-bottom:90px;min-height:calc(var(--video-height) + 260px);gap:90px}.pt-video-panel p{font-size:15px}.pt-video-shade{background:#040e25b3}.pt-video-control{right:4%;bottom:15px}}
 @media(prefers-reduced-motion:reduce){.pt-video-sticky{position:relative;height:var(--video-height)}.pt-video-story-content{min-height:var(--video-height);padding-top:35px;padding-bottom:90px;gap:35px}.pt-video-panel h2{font-size:clamp(34px,5vw,60px)}}
+
+.pt-video-film{object-position:center 75%}

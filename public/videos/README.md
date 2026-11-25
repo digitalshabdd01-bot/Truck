@@ -1,6 +1,7 @@
-# Truck background footage
+# Homepage truck footage
 
-Source: https://mixkit.co/free-stock-video/seen-from-above-the-highway-an-impressive-red-truck-traverses-52013/
-License: Mixkit Stock Video Free License, commercial use permitted on the source page.
-Downloaded 2026-11-25. Trimmed to the truck crossing and slowed to a 5.7-second loop, resized to 960px wide, muted and encoded as H.264 MP4.
-Stock footage is illustrative and does not depict the company fleet.
+Active clip: truck-moving-side.mp4
+Source: https://mixkit.co/free-stock-video/the-tucks-on-the-road-follow-the-direction-of-the-52015/
+License: Mixkit Stock Video Free License. Source page permits commercial and personal use.
+Downloaded 2026-11-25. Road-level side view with multiple trucks passing. Encoded as muted H.264, 1280x720, approximately 9 seconds.
+Stock footage is illustrative and does not depict PT's own fleet.
