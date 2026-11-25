@@ -51,6 +51,9 @@ export default function About() {
           <div className="eyebrow">Storage &amp; distribution</div>
           <h3>Warehouse and Distribution Centers</h3>
           <p>Our network of warehousing and distribution facilities throughout Canada can help with reworking, storing, cross-docking and rebuilding shipments. When logistics become unpredictable, we can also help deal with pushed appointments and rejected shipments.</p>
+          <div className="warehouse-steps" aria-label="Warehousing services">
+            <span>Storage</span><span>Cross-docking</span><span>Distribution</span>
+          </div>
         </div>
       </div>
     </section>
@@ -83,6 +86,10 @@ export default function About() {
       .about-graphic strong { font-size: clamp(30px, 4vw, 50px); line-height: 1.1; margin: 16px 0; }
       .about-graphic small { font-weight: 700; letter-spacing: .16em; }
       .about-rule { width: 75%; height: 5px; background: #d60000; margin: 8px 0 22px; }
+      .warehouse-steps { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; padding-top: 22px; border-top: 1px solid #dce2ef; }
+      .warehouse-steps span { display: inline-flex; align-items: center; gap: 8px; color: #071764; background: #f2f5fb; border: 1px solid #e1e6f2; padding: 9px 13px; border-radius: 4px; font-size: 13px; font-weight: 700; transition: transform .25s ease, border-color .25s ease; }
+      .warehouse-steps span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #d60000; }
+      .warehouse-steps span:hover { transform: translateY(-3px); border-color: #d60000; }
       .about-services { padding: 88px 0; background: #f2f5fb; color: #071764; }
       .about-services .eyebrow { color: #c90000; }
       .about-services h2 { max-width: 760px; }
@@ -106,7 +113,7 @@ export default function About() {
         .about-services { padding: 48px 0; }
       }
       @media (max-width: 450px) { .about-services-grid { grid-template-columns: 1fr; } }
-      @media (prefers-reduced-motion: reduce) { .about-service, .about-service::before { transition: none; } .about-service:hover { transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .about-service, .about-service::before, .warehouse-steps span { transition: none; } .warehouse-steps span:hover { transform: none; } .about-service:hover { transform: none; } }
     `}</style>
   </div>
 }
