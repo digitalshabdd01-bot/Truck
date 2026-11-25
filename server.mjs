@@ -5,7 +5,11 @@ import {fileURLToPath} from 'node:url'
 
 const root=process.cwd()
 const port=Number(process.env.PORT||8787)
+<<<<<<< HEAD
 const recipient=process.env.CONTACT_TO||'service@pillarsnetwork.com'
+=======
+const recipient=process.env.CONTACT_TO||'service@pillartransport.com'
+>>>>>>> b4c227e98f7b39bd1b24b15c153d51b51574e36d
 const from=process.env.CONTACT_FROM||'Pillars Transport <onboarding@resend.dev>'
 
 function sendJson(res,status,payload){res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(payload))}
@@ -44,7 +48,7 @@ const server=createServer(async(req,res)=>{
       const safe=normalize(requested).replace(/^([.][.][/\\])+/, '')
       const file=join(root,'dist',safe)
       const content=await readFile(file)
-      const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg'}
+      const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4'}
       res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'});return res.end(content)
     }
     sendJson(res,404,{error:'Not found'})

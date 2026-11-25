@@ -1,4 +1,4 @@
-const address='2nd Floor, 1425 Derwent Way, Delta, British Columbia V3M 6N3, Canada'
+const address='1425 Derwent Wy, Delta, BC V3M 6N3'
 const mapUrl='https://www.google.com/maps?q='+encodeURIComponent(address)+'&output=embed'
 
 export default function ContactMap(){
