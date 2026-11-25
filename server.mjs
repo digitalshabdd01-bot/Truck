@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url'
 
 const root=process.cwd()
 const port=Number(process.env.PORT||8787)
-const recipient=process.env.CONTACT_TO||'sharmanishant0308@gmail.com'
+const recipient=process.env.CONTACT_TO||'service@pillarsnetwork.com'
 const from=process.env.CONTACT_FROM||'Pillars Transport <onboarding@resend.dev>'
 
 function sendJson(res,status,payload){res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(payload))}
