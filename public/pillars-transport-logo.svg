@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" role="img" aria-labelledby="title desc">
+  <title id="title">Pillars Transport</title>
+  <desc id="desc">Blue and red transport emblem with the initials PT and the words Pillars Transport</desc>
+  <rect width="820" height="260" fill="#fff"/>
+  <g transform="translate(44 10)">
+    <path d="M238 72C290 12 402-18 500 12c52 16 93 43 126 82-67-42-139-57-211-45-57 9-112 32-159 61z" fill="#112d86"/>
+    <path d="M70 104C123 49 234 45 352 67c125 24 226 75 294 139 39 37 38 78-9 105 16-31 7-57-26-81-72-52-164-88-270-103-111-16-212-6-302 23-26 8-40-15-30-46 6-18 20-35 61-55z" fill="#ed1118"/>
+    <path d="M91 90c-14 49-5 105 28 149 43 57 119 80 192 68-75 34-165 13-213-42-40-46-52-112-29-175z" fill="#112d86"/>
+    <path d="M490 146c-18 29-49 51-86 62 44-2 84-19 114-53z" fill="#112d86"/>
+    <text x="264" y="151" fill="#ed1118" font-family="Arial, Helvetica, sans-serif" font-size="86" font-style="italic" font-weight="900">PT</text>
+  </g>
+  <rect x="0" y="198" width="820" height="62" fill="#fff"/>
+  <text x="42" y="236" fill="#112d86" font-family="Arial, Helvetica, sans-serif" font-size="42" font-style="italic" font-weight="900">Pillars</text>
+  <text x="224" y="236" fill="#ed1118" font-family="Arial, Helvetica, sans-serif" font-size="42" font-style="italic" font-weight="900">Transport</text>
+</svg>

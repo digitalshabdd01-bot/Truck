@@ -1,0 +1,31 @@
+.brand {
+  width: 260px;
+  height: auto;
+  aspect-ratio: 820 / 260;
+  flex: 0 0 260px;
+  position: relative;
+  background: transparent;
+  font-size: 0;
+  border-radius: 4px;
+}
+
+.brand > * {
+  display: none;
+}
+
+.brand::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff url('/pillars-transport-logo.svg?v=3') center / contain no-repeat;
+  border-radius: 4px;
+}
+
+@media (max-width: 800px) {
+  .brand {
+    width: 190px;
+    height: auto;
+    aspect-ratio: 820 / 260;
+    flex-basis: 190px;
+  }
+}

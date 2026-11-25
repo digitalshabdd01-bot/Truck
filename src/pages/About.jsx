@@ -31,15 +31,18 @@ export default function About() {
     return () => observer.disconnect()
   }, [])
 
-  return <div ref={pageRef}>
+  return <div ref={pageRef} className="about-page">
     <Heading tag="About / Our approach" title="Built for the road ahead.">A transportation company focused on clear communication, careful planning and people.</Heading>
 
     <section className="section wrap about-capabilities" aria-labelledby="about-capabilities-title">
-      <div className="eyebrow">Our capabilities</div>
-      <h2 id="about-capabilities-title">More ways to keep freight moving.</h2>
+      <div className="about-intro" data-reveal>
+        <div><div className="eyebrow">Our capabilities</div><h2 id="about-capabilities-title">More ways to keep freight moving.</h2></div>
+        <p>From the road to the warehouse, we bring transportation and distribution together.</p>
+      </div>
       <div className="about-feature" data-reveal>
         <div className="about-photo about-photo-truck"><img src="/images/pillars-truck.webp" alt="Pillars Transport truck on the road" /></div>
         <div className="about-copy">
+          <span className="about-index">01 / ON THE ROAD</span>
           <div className="eyebrow">Transportation</div>
           <h3>Asset-Based Logistics</h3>
           <p>We have a robust network of carriers alongside our own fleet of trucks, ready to serve your transportation needs. From dry vans and reefers to specialized equipment such as flatbeds, container chassis and smaller trucks for residential deliveries, we serve Canada coast to coast and various states in the US.</p>
@@ -48,6 +51,7 @@ export default function About() {
       <div className="about-feature about-feature-reverse" data-reveal>
         <div className="about-photo about-photo-warehouse"><img src="/images/warehouse-distribution.webp" alt="Warehouse and distribution center with loading docks" /></div>
         <div className="about-copy">
+          <span className="about-index">02 / BEYOND THE ROAD</span>
           <div className="eyebrow">Storage &amp; distribution</div>
           <h3>Warehouse and Distribution Centers</h3>
           <p>Our network of warehousing and distribution facilities throughout Canada can help with reworking, storing, cross-docking and rebuilding shipments. When logistics become unpredictable, we can also help deal with pushed appointments and rejected shipments.</p>
@@ -71,7 +75,7 @@ export default function About() {
       </div>
     </section>
 
-    <section className="section wrap" data-reveal><h2>Our guiding principles</h2><div className="grid">{['Safety first','Clear communication','Accountability'].map(t=><article className="tile" key={t}><h3>{t}</h3><p>A principle that guides the way freight should be handled.</p></article>)}</div></section>
+    <section className="section wrap about-principles" data-reveal><div className="eyebrow">The way we work</div><h2>Our guiding principles</h2><div className="grid">{['Safety first','Clear communication','Accountability'].map(t=><article className="tile" key={t}><h3>{t}</h3><p>A principle that guides the way freight should be handled.</p></article>)}</div></section>
     <style>{`
       .about-photo { position: relative; overflow: hidden; width: 100%; border-radius: 4px; box-shadow: 0 12px 30px #07176420; }
       .about-photo img { display: block; width: 100%; height: auto; }
@@ -114,6 +118,33 @@ export default function About() {
       }
       @media (max-width: 450px) { .about-services-grid { grid-template-columns: 1fr; } }
       @media (prefers-reduced-motion: reduce) { .about-service, .about-service::before, .warehouse-steps span { transition: none; } .warehouse-steps span:hover { transform: none; } .about-service:hover { transform: none; } }
+      .about-page .pagehead { position: relative; overflow: hidden; padding: 86px 0; }
+      .about-page .pagehead::after { content: ''; position: absolute; right: 6%; bottom: 0; width: min(28vw, 300px); height: 5px; background: #d60000; }
+      .about-page .pagehead h1 { max-width: 800px; }
+      .about-intro { display: flex; align-items: end; justify-content: space-between; gap: 36px; margin-bottom: 58px; }
+      .about-intro h2 { max-width: 650px; margin-bottom: 0; }
+      .about-intro > p { max-width: 290px; color: #536079; line-height: 1.7; padding-left: 20px; border-left: 3px solid #d60000; }
+      .about-capabilities .about-feature { gap: clamp(35px, 6vw, 85px); margin-bottom: 76px; }
+      .about-capabilities .about-photo { border-radius: 2px 36px 2px 2px; box-shadow: 12px 12px 0 #e8ecf6; }
+      .about-capabilities .about-feature-reverse .about-photo { border-radius: 36px 2px 2px 2px; box-shadow: -12px 12px 0 #e8ecf6; }
+      .about-photo img { transition: transform .7s ease; }
+      .about-feature:hover .about-photo img { transform: scale(1.035); }
+      .about-copy { padding: 16px 0; }
+      .about-index { display: inline-block; margin-bottom: 25px; color: #8993a8; font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+      .about-copy h3 { margin-bottom: 18px; }
+      .about-services { position: relative; border-top: 1px solid #e0e5f0; }
+      .about-services h2 { margin-bottom: 0; }
+      .about-service { border-radius: 2px 18px 2px 2px; }
+      .about-principles .tile { border-top: 0; border-left: 3px solid #071764; box-shadow: 0 10px 30px #0717640c; }
+      .about-principles .tile:hover { border-left-color: #d60000; }
+      @media (max-width: 700px) {
+        .about-page .pagehead { padding: 55px 0; }
+        .about-intro { display: block; margin-bottom: 42px; }
+        .about-intro > p { margin-top: 20px; }
+        .about-capabilities .about-feature { gap: 28px; margin-bottom: 55px; }
+        .about-capabilities .about-photo, .about-capabilities .about-feature-reverse .about-photo { border-radius: 2px 25px 2px 2px; box-shadow: 8px 8px 0 #e8ecf6; }
+      }
+      @media (prefers-reduced-motion: reduce) { .about-photo img { transition: none; } .about-feature:hover .about-photo img { transform: none; } }
     `}</style>
   </div>
 }
