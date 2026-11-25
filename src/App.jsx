@@ -1,122 +1,17 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import {useEffect,useState} from 'react'
 import './App.css'
-
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
-}
-
-export default App
+const pages=[['/','Home'],['/about','About'],['/services','Services'],['/careers','Careers'],['/contact-us','Contact']]
+const services=[['01','Full truckload','Dedicated capacity for shipments that need an entire trailer.'],['02','Freight coordination','Plan your shipment around your schedule and requirements.'],['03','Logistics support','A practical approach to coordinating freight from pickup to delivery.']]
+function current(){const p=window.location.hash.slice(1)||window.location.pathname;return pages.some(([url])=>url===p)?p:'/'}
+function Link({to,children,className}){return <a className={className} href={'#'+to}>{children}</a>}
+function TruckArt(){return <svg viewBox="0 0 650 480" role="img" aria-label="Illustration of a freight truck on a highway"><rect width="650" height="480" fill="#244b4b"/><circle cx="480" cy="100" r="75" fill="#f6a646"/><path d="M0 260L145 110 270 240 385 155 650 280V480H0Z" fill="#345e59"/><path d="M0 330H650V480H0Z" fill="#10292c"/><path d="M0 426H650" stroke="#e9d8b5" strokeWidth="5" strokeDasharray="55 35"/><rect x="45" y="188" width="335" height="143" rx="5" fill="#e7e5d9"/><path d="M65 208H360M65 222H360" stroke="#a9b5a8" strokeWidth="4"/><path d="M380 224H492L552 282V331H380Z" fill="#f6a646"/><path d="M417 237H482L520 275H417Z" fill="#173d42"/><rect x="45" y="320" width="510" height="24" rx="4" fill="#6d8580"/><rect x="528" y="302" width="25" height="12" fill="#fff4da"/>{[115,185,459,514].map(x=><g key={x}><circle cx={x} cy="345" r="29" fill="#102123" stroke="#607571" strokeWidth="4"/><circle cx={x} cy="345" r="11" fill="#aabbb3"/></g>)}<path d="M85 270H330" stroke="#153438" strokeWidth="13"/><path d="M85 289H250" stroke="#f6a646" strokeWidth="8"/></svg>}
+function Heading({tag,title,children}){return <section className="pagehead"><div className="wrap"><div className="eyebrow">{tag}</div><h1>{title}</h1><p>{children}</p></div></section>}
+function ServiceGrid(){return <div className="grid">{services.map(([n,t,d])=><article className="tile" key={n}><span>{n} /</span><h3>{t}</h3><p>{d}</p></article>)}</div>}
+function Home(){return <><section className="hero"><div className="wrap heroGrid"><div className="heroCopy"><div className="eyebrow">Freight • People • Progress</div><h1>Move forward.<br/>Go further.</h1><p>Transportation built around people, precision and the journey ahead.</p><div className="actions"><Link to="/contact-us" className="btn">Discuss your shipment ↗</Link><Link to="/careers" className="btn outline">Drive with us</Link></div></div><div className="art"><TruckArt/></div></div></section><div className="band"><div className="wrap"><span>01 / PLAN WITH PURPOSE</span><span>02 / MOVE WITH CARE</span><span>03 / STAY CONNECTED</span></div></div><section className="section wrap"><div className="eyebrow">What we do</div><h2>Freight made straightforward.</h2><p className="lead">Explore transportation solutions designed around the needs of your business.</p><ServiceGrid/></section><section className="section dark"><div className="wrap split"><div><div className="eyebrow">Your next mile</div><h2>A career with direction.</h2></div><div><p>Interested in driving, dispatch or logistics operations? Tell us about your experience and the role you are looking for.</p><div className="actions"><Link to="/careers" className="btn">Explore careers ↗</Link></div></div></div></section></>}
+function Field({label,name,type='text',required=true,options,wide=false}){return <label className={'field'+(wide?' wide':'')}>{label}{required?' *':''}{options?<select name={name} required={required} defaultValue=""><option value="">Select an option</option>{options.map(o=><option key={o}>{o}</option>)}</select>:type==='textarea'?<textarea name={name} required={required} maxLength={3000}/>:<input name={name} type={type} required={required} maxLength={type==='number'?undefined:150} min={type==='number'?0:undefined} step={type==='number'?1:undefined}/>}</label>}
+function Inquiry({career=false}){const [status,setStatus]=useState('');function submit(e){e.preventDefault();setStatus('Form validated. This preview is not connected to a submission service, so your information has not been sent or saved.')}return <form className="form" onSubmit={submit} onChange={()=>setStatus('')}><h3>{career?'Tell us about yourself':'Send an enquiry'}</h3><p className="notice">Preview form — online submissions are not enabled yet. Please use sample data only.</p><div className="fields"><Field name="firstName" label="First name"/><Field name="lastName" label="Last name"/><Field name="email" label="Email address" type="email"/><Field name="phone" label="Phone number" type="tel"/>{career?<><Field name="position" label="Area of interest" options={['Truck driver','Owner operator','Dispatch','Operations','Other']}/><Field name="experience" label="Years of experience" type="number"/><Field name="location" label="City / region" wide/><Field name="message" label="Tell us about your experience" type="textarea" wide required={false}/></>:<><Field name="company" label="Company" required={false}/><Field name="subject" label="Enquiry type" options={['Freight quote','General enquiry','Partnership','Other']}/><Field name="message" label="How can we help?" type="textarea" wide/></>}<label className="check wide"><input type="checkbox" required/>I understand this is a preview and does not submit my information.</label></div><div className="actions"><button className="btn" type="submit">Validate {career?'application':'enquiry'} ↗</button></div>{status&&<p className="status" role="status">{status}</p>}</form>}
+function Careers(){return <><Heading tag="Careers / Join the team" title="Find your next mile.">Build a future in transportation. Explore career areas and express your interest.</Heading><section className="section wrap split"><div><div className="eyebrow">Career opportunities</div><h2>People keep freight moving.</h2><p className="lead">We welcome interest from people who value safety, communication and responsibility.</p>{['Company drivers','Owner operators','Dispatch & operations'].map(t=><article className="tile" key={t}><h3>{t}</h3><p>Choose this area in the application form to express interest.</p></article>)}</div><Inquiry career/></section></>}
+function Contact(){return <><Heading tag="Contact / Start a conversation" title="Let’s talk freight.">Tell us what you need to move, where it is going, and how we can help.</Heading><section className="section wrap split"><div><div className="eyebrow">Get in touch</div><h2>Start with a conversation.</h2><p>For shipment enquiries, include origin, destination, timing and cargo details in your message.</p><div className="actions"><Link className="btn outline" to="/careers">Looking for a career? ↗</Link></div></div><Inquiry/></section></>}
+function About(){return <><Heading tag="About / Our approach" title="Built for the road ahead.">A transportation website focused on clear communication, careful planning and people.</Heading><section className="section wrap"><h2>Our guiding principles</h2><div className="grid">{['Safety first','Clear communication','Accountability'].map(t=><article className="tile" key={t}><h3>{t}</h3><p>A principle that guides the way freight should be handled.</p></article>)}</div></section></>}
+function Services(){return <><Heading tag="Services / Transportation" title="Solutions that move.">Find the right approach for your freight requirements.</Heading><section className="section wrap"><ServiceGrid/><div className="actions"><Link to="/contact-us" className="btn">Request information ↗</Link></div></section></>}
+export default function App(){const [page,setPage]=useState(current);const [menu,setMenu]=useState(false);useEffect(()=>{function change(){setPage(current());setMenu(false);window.scrollTo(0,0)}window.addEventListener('hashchange',change);return()=>window.removeEventListener('hashchange',change)},[]);useEffect(()=>{document.title=(pages.find(([p])=>p===page)?.[1]||'Home')+' | Truck Logistics'},[page]);const View=({'/':Home,'/about':About,'/services':Services,'/careers':Careers,'/contact-us':Contact})[page]||Home;return <><a className="skip" href="#main-content" onClick={e=>{e.preventDefault();document.getElementById('main-content').focus()}}>Skip to content</a><div className="top"><div className="wrap">TRANSPORTATION / LOGISTICS / CAREERS</div></div><header className="wrap nav"><Link to="/" className="brand"><span className="mark">T/</span> TRUCK<span>LOGISTICS</span></Link><button type="button" className="menu" aria-expanded={menu} aria-controls="navigation" onClick={()=>setMenu(!menu)}>Menu</button><nav id="navigation" aria-label="Main navigation" className={'links'+(menu?' open':'')}>{pages.map(([url,label])=><a key={url} href={'#'+url} aria-current={page===url?'page':undefined}>{label}</a>)}<Link to="/contact-us" className="btn">Get a quote ↗</Link></nav></header><main id="main-content" tabIndex={-1}><View key={page}/></main><footer className="footer"><div className="wrap"><div><strong>TRUCK LOGISTICS</strong><small>© {new Date().getFullYear()} Truck Logistics. Website preview.</small></div><nav aria-label="Footer navigation">{pages.map(([url,label])=><Link key={url} to={url}>{label}</Link>)}</nav></div></footer></>}
