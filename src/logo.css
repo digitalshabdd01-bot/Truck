@@ -1,31 +1,9 @@
-.brand {
-  width: 260px;
-  height: auto;
-  aspect-ratio: 820 / 260;
-  flex: 0 0 260px;
-  position: relative;
-  background: transparent;
-  font-size: 0;
-  border-radius: 4px;
-}
-
-.brand > * {
-  display: none;
-}
-
-.brand::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: #fff url('/pillars-transport-logo.svg?v=3') center / contain no-repeat;
-  border-radius: 4px;
-}
-
-@media (max-width: 800px) {
-  .brand {
-    width: 190px;
-    height: auto;
-    aspect-ratio: 820 / 260;
-    flex-basis: 190px;
-  }
-}
+/* Original supplied logo, shared by header and footer. */
+.brand{display:inline-flex;align-items:center;justify-content:center;position:relative;width:210px;max-width:100%;height:auto;flex:0 1 210px;aspect-ratio:1600/852;background:#fff;border-radius:4px;padding:5px;line-height:0}
+.brand::after{content:none}
+.brand>img.pt-brand-image{display:block;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain}
+.nav .brand>img.pt-brand-image{max-height:none;width:100%}
+.ptx-footer-brand .brand{width:230px;flex-basis:auto;padding:8px;background:#fff}
+.brand:focus-visible{outline:3px solid #d60000;outline-offset:4px}
+@media(max-width:800px){.brand{width:165px;flex-basis:165px}.ptx-footer-brand .brand{width:200px}}
+@media(max-width:390px){.brand{width:145px;flex-basis:145px}}
