@@ -1,0 +1,16 @@
+.contactMap{height:360px;position:relative;display:block;background:#eef2f9}
+.contactMap iframe{width:100%;height:100%;border:0}
+.contactMapOverlay{position:absolute;left:24px;bottom:24px;padding:22px 24px;background:#fff;border-left:4px solid var(--accent);box-shadow:0 12px 30px #07176424}
+.contactMapOverlay .eyebrow{color:var(--accent)}
+.contactMapOverlay h2{font-size:28px;margin-bottom:14px}
+.contactMapOverlay p{max-width:280px;margin:0 0 14px;color:var(--muted);font-size:14px}
+.contactMapOverlay .btn{font-size:13px;padding:10px 14px}
+.contactInfoCard{position:relative;min-height:205px;padding:28px 24px;background:linear-gradient(145deg,#fff 0%,#f6f8ff 100%);border:1px solid #d5dcef;border-top:0;box-shadow:0 12px 28px #07176412;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.contactInfoCard::before{content:'';position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--ink),var(--accent));border-radius:8px 8px 0 0}
+.contactInfoCard:hover{transform:translateY(-6px);border-color:#b9c5e4;box-shadow:0 18px 34px #0717641f}
+.contactInfoIcon{width:38px;height:38px;margin-bottom:24px;background:linear-gradient(135deg,var(--ink),#193ba1);box-shadow:0 6px 14px #07176432;font-weight:700}
+.contactInfoCard h3{color:var(--ink);margin-bottom:12px}
+.contactInfoCard p{line-height:1.65}
+.contactInfoCard a{color:var(--ink);font-weight:700;text-decoration:none;overflow-wrap:anywhere}.contactInfoCard a:hover{color:var(--accent);text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.contactInfoCard{transition:none}.contactInfoCard:hover{transform:none}}
+@media(max-width:800px){.contactMap{height:300px}.contactMapOverlay{left:14px;right:14px;bottom:14px}}
