@@ -1,0 +1,7 @@
+import {useRef,useState} from 'react'
+import CareerOpenings from '../components/CareerOpenings.jsx'
+import JobApplicationForm from '../components/JobApplicationForm.jsx'
+import './Careers.css'
+import './careers-application.css'
+
+export default function JobBoard(){const [selectedJob,setSelectedJob]=useState(null);const applicationRef=useRef(null);function applyTo(job){setSelectedJob(job);requestAnimationFrame(()=>applicationRef.current?.scrollIntoView({behavior:'smooth',block:'start'}))}return <><CareerOpenings onApply={applyTo}/><section className="careerApplySection" ref={applicationRef}><div className="careerApplyContainer"><div className="careerApplyIntro"><img src="/images/warehouse-distribution.webp" alt="PNT Logistics warehouse and distribution team" loading="lazy"/><div className="eyebrow">Join our team</div><h2>Take the next step in your career with PNT Logistics.</h2><p>Tell us about your experience, the position that interests you and how you could contribute. General applications are welcome even when a specific vacancy is not the right fit.</p><div className="careerContact"><strong>Recruitment contact</strong><a href="mailto:sharmanishant0308@gmail.com">sharmanishant0308@gmail.com</a><a href="tel:+16042454033">+1 (604) 245-4033</a></div></div><div className="careerApplyForm"><JobApplicationForm key={selectedJob?.slug||'general'} job={selectedJob}/></div></div></section></>}

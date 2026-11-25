@@ -42,11 +42,11 @@ return <div className="pta-page" ref={ref}>
 <section className="pta-testimonials" aria-labelledby="pta-testimonials-title">
   <div className="pta-wrap">
     <div className="pta-line"/><h2 id="pta-testimonials-title">Testimonials</h2>
-    <p className="pta-testimonial-note">Sample testimonial copy for preview. These are not verified customer reviews.</p>
+    <p className="pta-testimonial-note">Illustrative testimonials with fictional names for preview. These are not verified customer reviews.</p>
     <div className="pta-testimonial-grid">
-      <figure data-reveal><span className="pta-quote-mark" aria-hidden="true">“</span><blockquote><p>Clear communication made it easier to plan our shipment and keep everyone informed from pickup to delivery.</p></blockquote><figcaption>Sample testimonial <span>Communication</span></figcaption></figure>
-      <figure data-reveal><span className="pta-quote-mark" aria-hidden="true">“</span><blockquote><p>Having transportation and warehousing support in one conversation helped us work through our freight requirements with confidence.</p></blockquote><figcaption>Sample testimonial <span>Logistics support</span></figcaption></figure>
-      <figure data-reveal><span className="pta-quote-mark" aria-hidden="true">“</span><blockquote><p>The team took time to understand our cargo, delivery needs and schedule, making the planning process straightforward.</p></blockquote><figcaption>Sample testimonial <span>Personal service</span></figcaption></figure>
+      <figure data-reveal><span className="pta-quote-mark" aria-hidden="true">“</span><blockquote><p>Clear communication made it easier to plan our shipment and keep everyone informed from pickup to delivery.</p></blockquote><figcaption>Alex Morgan <span>Communication</span></figcaption></figure>
+      <figure data-reveal><span className="pta-quote-mark" aria-hidden="true">“</span><blockquote><p>Having transportation and warehousing support in one conversation helped us work through our freight requirements with confidence.</p></blockquote><figcaption>Sarah Mitchell <span>Logistics support</span></figcaption></figure>
+      <figure data-reveal><span className="pta-quote-mark" aria-hidden="true">“</span><blockquote><p>The team took time to understand our cargo, delivery needs and schedule, making the planning process straightforward.</p></blockquote><figcaption>David Wilson <span>Personal service</span></figcaption></figure>
     </div>
   </div>
 </section>
