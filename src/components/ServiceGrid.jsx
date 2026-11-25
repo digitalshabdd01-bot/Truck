@@ -1,0 +1,2 @@
+const services=[['01','Full truckload','Dedicated capacity for shipments that need an entire trailer.'],['02','Freight coordination','Plan your shipment around your schedule and requirements.'],['03','Logistics support','A practical approach to coordinating freight from pickup to delivery.']]
+export default function ServiceGrid(){return <div className="grid">{services.map(([n,t,d])=><article className="tile" key={n}><span>{n} /</span><h3>{t}</h3><p>{d}</p></article>)}</div>}
