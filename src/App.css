@@ -23,3 +23,37 @@
 @media(max-width:800px){.fleetHero::before{clip-path:none;background:linear-gradient(115deg,#07143ee8,#0b316e99)}.fleetHeroCopy{padding-top:40px;padding-bottom:30px}.fleetHero h1{font-size:clamp(40px,8vw,62px)}.fleetEyebrow{gap:10px;margin-bottom:17px;letter-spacing:1.4px}.fleetPhoto img{height:clamp(155px,30vw,245px);object-fit:cover;object-position:76% center}.fleetActions{gap:12px;margin-top:22px}.fleetPrimary,.fleetSecondary{padding:10px 16px;min-height:48px;font-size:14px}}
 @media(max-width:390px){.fleetHero h1{font-size:clamp(32px,9vw,40px)}.fleetEyebrow::after{display:none}.fleetActions>a{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){.fleetPrimary,.fleetSecondary{transition:none}.fleetPrimary:hover,.fleetSecondary:hover{transform:none}}
+
+/* Approved homepage values, coverage and footer */
+.ptValues{position:relative;overflow:hidden;padding:clamp(50px,6vw,95px) 0;background:linear-gradient(155deg,#fff 40%,#f3f5fa 100%);text-align:center}
+.ptValues h2{font-size:clamp(23px,3vw,42px);line-height:1.27;letter-spacing:-.025em;max-width:1100px;margin:0 auto;color:#071764}
+.ptValues h2 span{display:block;color:#c90000;margin-top:6px}
+.ptRule{width:65px;height:4px;background:#d60000;border-radius:4px;margin:24px auto 34px}
+.ptValueGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ptValueCard{position:relative;overflow:hidden;background:#fff;border-top:2px solid #d60000;border-radius:16px;box-shadow:0 12px 26px #08164b16;min-height:280px;padding:30px 25px 40px;transition:transform .25s,box-shadow .25s}
+.ptValueCard::after{content:"";position:absolute;bottom:0;right:0;width:57%;height:25px;background:#d60000;border-radius:100% 0 0 0;pointer-events:none}
+.ptValueCard svg{display:block;width:70px;height:70px;margin:0 auto 14px;color:#071764;transition:transform .25s}
+.ptValueCard h3{color:#c90000;font-size:clamp(19px,2vw,24px);min-height:2.4em;margin-bottom:12px}
+.ptValueCard p{color:#14234d;line-height:1.6;max-width:310px;margin:auto}
+.ptValueCard:hover{transform:translateY(-7px);box-shadow:0 18px 34px #08164b24}.ptValueCard:hover svg{transform:translateY(-4px)}
+.ptCoverage{position:relative;isolation:isolate;overflow:hidden;padding:55px 0 75px;color:white;background:radial-gradient(ellipse at 80% 20%,#234f95 0,transparent 55%),radial-gradient(ellipse at 15% 85%,#123a7b 0,transparent 55%),#050e43}
+.ptCoverage::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.32;background-image:radial-gradient(circle,#c1d9ff 1px,transparent 1.5px),repeating-linear-gradient(125deg,transparent 0 110px,#8cb9ff30 111px 112px,transparent 113px 210px);background-size:26px 26px,100% 100%;mask-image:radial-gradient(ellipse,#000,transparent 85%)}
+.ptCoverage .ptRule{margin:0 auto 12px}.ptCoverage h2{text-align:center;color:white;font-size:clamp(34px,5vw,60px);font-style:italic;margin-bottom:28px}
+.ptCoverageGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;max-width:1000px;margin:auto}
+.ptRegion{border:1px solid #ffffff75;background:linear-gradient(145deg,#ffffff20,#ffffff09);border-radius:16px;padding:clamp(24px,4vw,42px);box-shadow:0 12px 40px #0002;transition:background .25s,transform .25s}
+.ptRegion:hover{background:#ffffff22;transform:translateY(-4px)}
+.ptRegion h3{display:flex;align-items:center;gap:15px;color:white;font-size:clamp(24px,3vw,34px)}
+.ptRegion h3 span{font-size:34px}.ptRegion p{color:#f3f6ff;line-height:1.55;margin:0 0 18px}
+.ptRegion ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px}
+.ptRegion li{display:flex;align-items:baseline;gap:9px;color:white;font-weight:600;font-size:15px}.ptRegion li::before{content:"";width:7px;height:7px;background:#ff4545;border-radius:50%;flex:none}
+.ptFooter{position:relative;background:white;color:#071764;overflow:hidden}
+.ptFooterInner{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:48px 0;min-height:200px}
+.ptFooterBrand{display:flex;justify-content:center;padding:20px;border-right:1px solid #dce2ef}
+.ptFooterContact h3{color:#071764;margin-bottom:14px}.ptFooterContact address{font-style:normal;font-size:14px;display:grid;gap:13px}
+.ptFooterContact address>div{display:flex;gap:15px;align-items:flex-start}.ptFooterContact address span{color:#d60000;font-size:22px;line-height:1.15;width:25px;flex:none}.ptFooterContact a{overflow-wrap:anywhere}.ptFooterContact a:hover{color:#d60000}
+.ptCopyright{position:relative;text-align:center;background:#050e43;color:white;padding:15px 20px;font-size:12px;border-top:3px solid #d60000}
+@keyframes ptEnter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){.fleetHeroCopy{animation:ptEnter .65s ease-out both}@supports(animation-timeline:view()){.ptValueCard,.ptRegion{animation:ptEnter linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}}
+@media(max-width:800px){.ptValueGrid,.ptCoverageGrid,.ptFooterInner{grid-template-columns:1fr;gap:20px}.ptValueCard{min-height:auto;padding:25px 22px 42px}.ptValueCard h3{min-height:0}.ptFooterBrand{border-right:0;border-bottom:1px solid #dce2ef;padding:10px 0 25px}.ptFooterInner{padding:30px 0}.ptCoverage{padding:45px 0}.ptFooterContact{padding:0 12px}}
+@media(max-width:400px){.ptRegion ul{grid-template-columns:1fr}.ptFooterBrand .brand{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.ptValueCard,.ptValueCard svg,.ptRegion{transition:none}.ptValueCard:hover,.ptValueCard:hover svg,.ptRegion:hover{transform:none}}
