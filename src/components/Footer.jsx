@@ -15,7 +15,7 @@ export default function Footer() {
     </div>
     <div className="wrap ptx-footer-grid">
       <div className="ptx-footer-brand">
-        <Link to="/" className="brand"><span className="mark">PT</span><span className="brandWords">Pillars <em>Transport</em></span></Link>
+        <Link to="/" className="brand"><img className="pt-brand-image" src={import.meta.env.BASE_URL + 'images/pillars-transport-logo.webp'} alt="Pillars Transport" width="1600" height="852" /></Link>
         <p>Transportation, warehousing and distribution support, built around your freight needs.</p>
         <Link to="/careers" className="ptx-careers">Explore careers <span aria-hidden="true">↗</span></Link>
       </div>
