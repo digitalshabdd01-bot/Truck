@@ -1,5 +1,4 @@
 import {useEffect, useRef} from 'react'
-import Heading from '../components/Heading.jsx'
 
 const freightServices = [
   ['FTL', 'Full truckload moves, including dry, temperature-controlled and flatbed shipments.'],
@@ -15,7 +14,6 @@ export default function About() {
   useEffect(() => {
     const page = pageRef.current
     if (!page || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const elements = page.querySelectorAll('[data-reveal]')
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -24,127 +22,159 @@ export default function About() {
         }
       })
     }, {threshold: 0.1})
-    elements.forEach(element => {
+    page.querySelectorAll('[data-reveal]').forEach(element => {
       if (element.getBoundingClientRect().top >= window.innerHeight) element.classList.add('reveal-pending')
       observer.observe(element)
     })
     return () => observer.disconnect()
   }, [])
 
-  return <div ref={pageRef} className="about-page">
-    <Heading tag="About / Our approach" title="Built for the road ahead.">A transportation company focused on clear communication, careful planning and people.</Heading>
-
-    <section className="section wrap about-capabilities" aria-labelledby="about-capabilities-title">
-      <div className="about-intro" data-reveal>
-        <div><div className="eyebrow">Our capabilities</div><h2 id="about-capabilities-title">More ways to keep freight moving.</h2></div>
-        <p>From the road to the warehouse, we bring transportation and distribution together.</p>
-      </div>
-      <div className="about-feature" data-reveal>
-        <div className="about-photo about-photo-truck"><img src="/images/pillars-truck.webp" alt="Pillars Transport truck on the road" /></div>
-        <div className="about-copy">
-          <span className="about-index">01 / ON THE ROAD</span>
-          <div className="eyebrow">Transportation</div>
-          <h3>Asset-Based Logistics</h3>
-          <p>We have a robust network of carriers alongside our own fleet of trucks, ready to serve your transportation needs. From dry vans and reefers to specialized equipment such as flatbeds, container chassis and smaller trucks for residential deliveries, we serve Canada coast to coast and various states in the US.</p>
+  return <div className="about-page" ref={pageRef}>
+    <section className="about-hero" aria-labelledby="about-title">
+      <div className="about-hero-image" role="img" aria-label="Pillars Transport truck on the road" />
+      <div className="wrap about-hero-inner">
+        <div className="about-hero-copy">
+          <div className="about-kicker light">About us</div>
+          <h1 id="about-title">Driven to deliver.<br />Built around people.</h1>
+          <p>A transportation and logistics company focused on clear communication, careful planning and people.</p>
         </div>
       </div>
-      <div className="about-feature about-feature-reverse" data-reveal>
-        <div className="about-photo about-photo-warehouse"><img src="/images/warehouse-distribution.webp" alt="Warehouse and distribution center with loading docks" /></div>
-        <div className="about-copy">
-          <span className="about-index">02 / BEYOND THE ROAD</span>
-          <div className="eyebrow">Storage &amp; distribution</div>
-          <h3>Warehouse and Distribution Centers</h3>
+    </section>
+
+    <section className="about-introduction wrap" data-reveal>
+      <div className="about-section-label">About Pillars Transport</div>
+      <h2>Moving freight forward, together.</h2>
+      <div className="about-intro-grid">
+        <p>We bring together our fleet, a network of carriers and warehousing support to help move freight across Canada and into various states in the US. Our approach is built on communication, careful planning and service that responds to your needs.</p>
+        <ul className="about-highlights">
+          <li>Asset-based transportation and carrier network</li>
+          <li>Warehousing and distribution support</li>
+          <li>A focus on safety and communication</li>
+          <li>Service across Canada and into the US</li>
+        </ul>
+      </div>
+    </section>
+
+    <section className="about-features" aria-label="Our capabilities">
+      <article className="about-feature" data-reveal>
+        <div className="about-feature-copy">
+          <span className="about-feature-number">01 <span /></span>
+          <h2>Asset-Based<br />Logistics</h2>
+          <p>We have a robust network of carriers alongside our own fleet of trucks, ready to serve your transportation needs. From dry vans and reefers to flatbeds, container chassis and smaller trucks for residential deliveries, we serve Canada coast to coast and various states in the US.</p>
+        </div>
+        <div className="about-feature-image about-truck-image"><img src="/images/pillars-truck.webp" alt="Pillars Transport truck on the road" /></div>
+      </article>
+      <article className="about-feature about-feature-reverse" data-reveal>
+        <div className="about-feature-copy">
+          <span className="about-feature-number">02 <span /></span>
+          <h2>Warehouse &amp;<br />Distribution</h2>
           <p>Our network of warehousing and distribution facilities throughout Canada can help with reworking, storing, cross-docking and rebuilding shipments. When logistics become unpredictable, we can also help deal with pushed appointments and rejected shipments.</p>
-          <div className="warehouse-steps" aria-label="Warehousing services">
-            <span>Storage</span><span>Cross-docking</span><span>Distribution</span>
-          </div>
+          <div className="about-tags" aria-label="Warehouse services"><span>Storage</span><span>Cross-docking</span><span>Distribution</span></div>
         </div>
+        <div className="about-feature-image about-warehouse-image"><img src="/images/warehouse-distribution.webp" alt="Warehouse and distribution center with loading docks" /></div>
+      </article>
+    </section>
+
+    <section className="about-freight wrap" aria-labelledby="about-freight-title">
+      <div className="about-freight-heading" data-reveal>
+        <div><div className="about-section-label">Our services</div><h2 id="about-freight-title">Our Freight Solutions</h2></div>
+        <p>Transportation and logistics support for a range of freight requirements.</p>
+      </div>
+      <div className="about-freight-grid">
+        {freightServices.map(([name, description], index) => <article className="about-freight-item" key={name} data-reveal>
+          <span className="about-freight-number">{String(index + 1).padStart(2, '0')}</span>
+          <h3>{name}</h3><p>{description}</p>
+        </article>)}
       </div>
     </section>
 
-    <section className="about-services" aria-labelledby="about-services-title">
-      <div className="wrap">
-        <div className="eyebrow">Freight solutions</div>
-        <h2 id="about-services-title">The right solution for every load.</h2>
-        <div className="about-services-grid">{freightServices.map(([name, description], index) =>
-          <article className="about-service" data-reveal key={name}>
-            <span className="about-service-number">{String(index + 1).padStart(2, '0')}</span>
-            <h3>{name}</h3><p>{description}</p>
-          </article>
-        )}</div>
+    <section className="about-cta">
+      <div className="wrap about-cta-inner">
+        <div><h2>Let’s move your business forward.</h2><p>Get in touch to discuss your transportation and logistics needs.</p></div>
+        <a className="btn" href="#/contact-us">Get a quote <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
-    <section className="section wrap about-principles" data-reveal><div className="eyebrow">The way we work</div><h2>Our guiding principles</h2><div className="grid">{['Safety first','Clear communication','Accountability'].map(t=><article className="tile" key={t}><h3>{t}</h3><p>A principle that guides the way freight should be handled.</p></article>)}</div></section>
     <style>{`
-      .about-photo { position: relative; overflow: hidden; width: 100%; border-radius: 4px; box-shadow: 0 12px 30px #07176420; }
-      .about-photo img { display: block; width: 100%; height: auto; }
-      .about-capabilities > h2 { max-width: 760px; margin-bottom: 48px; }
-      .about-feature { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(28px, 6vw, 78px); margin: 0 0 68px; }
-      .about-feature:last-child { margin-bottom: 0; }
-      .about-feature-reverse .about-photo { order: 2; }
-      .about-copy p { color: var(--muted); line-height: 1.8; max-width: 560px; }
-      .about-copy h3 { color: var(--ink); font-size: clamp(26px, 3vw, 38px); }
-      .about-graphic { min-height: 280px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(28px, 5vw, 60px); background: linear-gradient(130deg,#050e43,#1a3287); color: white; overflow: hidden; }
-      .about-graphic span { color: #ff9c9c; font-weight: 800; letter-spacing: .12em; }
-      .about-graphic strong { font-size: clamp(30px, 4vw, 50px); line-height: 1.1; margin: 16px 0; }
-      .about-graphic small { font-weight: 700; letter-spacing: .16em; }
-      .about-rule { width: 75%; height: 5px; background: #d60000; margin: 8px 0 22px; }
-      .warehouse-steps { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; padding-top: 22px; border-top: 1px solid #dce2ef; }
-      .warehouse-steps span { display: inline-flex; align-items: center; gap: 8px; color: #071764; background: #f2f5fb; border: 1px solid #e1e6f2; padding: 9px 13px; border-radius: 4px; font-size: 13px; font-weight: 700; transition: transform .25s ease, border-color .25s ease; }
-      .warehouse-steps span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #d60000; }
-      .warehouse-steps span:hover { transform: translateY(-3px); border-color: #d60000; }
-      .about-services { padding: 88px 0; background: #f2f5fb; color: #071764; }
-      .about-services .eyebrow { color: #c90000; }
-      .about-services h2 { max-width: 760px; }
-      .about-services-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 18px; margin-top: 42px; }
-      .about-service { grid-column: span 2; position: relative; min-height: 220px; padding: 28px; background: #fff; border: 1px solid #dce2ef; border-radius: 6px; box-shadow: 0 12px 32px #0717640b; overflow: hidden; transition: opacity .65s ease, transform .4s ease, box-shadow .4s ease; }
-      .about-service::before { content: ''; position: absolute; top: 0; left: 0; width: 54px; height: 4px; background: #d60000; transition: width .4s ease; }
-      .about-service:hover { transform: translateY(-6px); box-shadow: 0 18px 38px #0717641a; }
-      .about-service:hover::before { width: 100%; }
-      .about-service-number { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; color: #fff; background: #071764; border-radius: 50%; font-size: 12px; font-weight: 800; }
-      .about-service h3 { margin: 22px 0 10px; color: #071764; font-size: 21px; }
-      .about-service p { color: #536079; font-size: 15px; line-height: 1.7; }
+      .about-page { color: #071764; overflow: hidden; }
+      .about-page h1, .about-page h2, .about-page h3 { color: inherit; }
+      .about-hero { position: relative; isolation: isolate; background: #071a3c; color: #fff; overflow: hidden; }
+      .about-hero-image { position: absolute; z-index: -2; inset: 0 0 0 38%; background: url('/images/pillars-truck.webp') center 54% / cover no-repeat; }
+      .about-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg,#061633 0%,#061633 38%,#061633dd 52%,transparent 75%); }
+      .about-hero::after { content: ''; position: absolute; bottom: 0; left: 34%; width: 50px; height: 64px; background: #d60000; transform: skewX(-28deg); }
+      .about-hero-inner { min-height: 480px; display: flex; align-items: center; padding-top: 70px; padding-bottom: 70px; }
+      .about-hero-copy { max-width: 650px; }
+      .about-kicker, .about-section-label { display: flex; align-items: center; gap: 15px; text-transform: uppercase; font-size: 12px; font-weight: 800; letter-spacing: .18em; color: #c90000; margin-bottom: 18px; }
+      .about-kicker::after, .about-section-label::before { content: ''; display: block; width: 45px; height: 3px; background: #d60000; }
+      .about-kicker.light { color: white; }
+      .about-hero h1 { font-size: clamp(43px, 5.5vw, 76px); line-height: 1.05; margin-bottom: 22px; }
+      .about-hero p { color: #e8eef9; max-width: 470px; font-size: 18px; line-height: 1.6; }
+      .about-introduction { padding-top: 88px; padding-bottom: 88px; }
+      .about-introduction h2, .about-freight h2 { font-size: clamp(32px, 4vw, 54px); margin-bottom: 28px; }
+      .about-intro-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(40px, 8vw, 100px); }
+      .about-intro-grid > p { max-width: 620px; color: #536079; font-size: 17px; line-height: 1.8; }
+      .about-highlights { list-style: none; border-left: 1px solid #cbd4e6; margin: 0; padding: 0 0 0 32px; }
+      .about-highlights li { position: relative; padding: 8px 0 8px 24px; font-weight: 700; }
+      .about-highlights li::before { content: '/'; position: absolute; left: 0; color: #d60000; font-weight: 900; }
+      .about-features { max-width: 1600px; margin: auto; }
+      .about-feature { display: grid; grid-template-columns: 42% 58%; align-items: stretch; min-height: 390px; }
+      .about-feature-copy { align-self: center; padding: clamp(40px, 6vw, 90px) clamp(28px, 5vw, 80px); }
+      .about-feature-number { display: flex; align-items: center; gap: 14px; color: #d60000; font-size: 22px; font-weight: 900; margin-bottom: 18px; }
+      .about-feature-number span { display: block; width: min(190px, 45%); height: 2px; background: #d60000; }
+      .about-feature h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.08; }
+      .about-feature p { max-width: 520px; color: #536079; line-height: 1.8; }
+      .about-feature-image { position: relative; overflow: hidden; min-height: 390px; background: #e4e9f3; }
+      .about-feature-image img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; transition: transform .7s ease; }
+      .about-feature:hover .about-feature-image img { transform: scale(1.035); }
+      .about-feature-image::after { content: ''; position: absolute; left: 0; bottom: 0; width: 12px; height: 72px; background: #d60000; transform: skewX(-24deg); transform-origin: bottom; }
+      .about-feature-reverse { grid-template-columns: 58% 42%; background: #f4f6fa; }
+      .about-feature-reverse .about-feature-image { grid-column: 1; grid-row: 1; }
+      .about-feature-reverse .about-feature-copy { grid-column: 2; grid-row: 1; }
+      .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+      .about-tags span { color: #071764; border: 1px solid #cbd4e6; background: white; padding: 7px 10px; font-size: 12px; font-weight: 700; }
+      .about-freight { padding-top: 92px; padding-bottom: 92px; }
+      .about-freight-heading { display: flex; justify-content: space-between; align-items: end; gap: 35px; }
+      .about-freight-heading p { max-width: 360px; color: #536079; line-height: 1.7; margin-bottom: 30px; }
+      .about-freight-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); border-top: 1px solid #dce2ef; }
+      .about-freight-item { padding: 25px 22px 10px; border-right: 1px solid #dce2ef; }
+      .about-freight-item:first-child { padding-left: 0; }
+      .about-freight-item:last-child { border-right: 0; }
+      .about-freight-number { color: #d60000; font-size: 14px; font-weight: 900; }
+      .about-freight-item h3 { margin: 15px 0 10px; font-size: 18px; }
+      .about-freight-item p { color: #536079; font-size: 14px; line-height: 1.7; }
+      .about-cta { color: white; background: linear-gradient(110deg,#061633,#17316a); border-left: 12px solid #d60000; }
+      .about-cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding-top: 55px; padding-bottom: 55px; }
+      .about-cta h2 { font-size: clamp(28px, 3vw, 42px); margin-bottom: 10px; }
+      .about-cta p { color: #e8eef9; }
+      .about-cta .btn { flex-shrink: 0; }
       @media (prefers-reduced-motion: no-preference) {
-        [data-reveal] { transition: opacity .65s ease, transform .65s ease; }
-        [data-reveal].reveal-pending { opacity: 0; transform: translateY(28px); }
+        .about-page [data-reveal] { transition: opacity .65s ease, transform .65s ease; }
+        .about-page [data-reveal].reveal-pending { opacity: 0; transform: translateY(26px); }
       }
-      @media (max-width: 900px) { .about-services-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .about-service { grid-column: auto; } }
+      @media (max-width: 900px) {
+        .about-feature, .about-feature-reverse { grid-template-columns: 1fr 1fr; }
+        .about-freight-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        .about-freight-item, .about-freight-item:first-child { padding: 22px; border-bottom: 1px solid #dce2ef; }
+        .about-freight-item:nth-child(even) { border-right: 0; }
+      }
       @media (max-width: 700px) {
-        .about-feature { grid-template-columns: 1fr; gap: 24px; margin-bottom: 48px; }
-        .about-feature-reverse .about-photo { order: 0; }
-        .about-graphic { min-height: 220px; }
-        .about-services { padding: 48px 0; }
+        .about-hero-image { inset: 0; opacity: .55; }
+        .about-hero::before { background: linear-gradient(90deg,#061633f2,#061633a8); }
+        .about-hero-inner { min-height: 420px; padding-top: 60px; padding-bottom: 60px; }
+        .about-hero::after { left: 70%; }
+        .about-introduction, .about-freight { padding-top: 60px; padding-bottom: 60px; }
+        .about-intro-grid { grid-template-columns: 1fr; gap: 25px; }
+        .about-highlights { padding-left: 20px; }
+        .about-feature, .about-feature-reverse { display: flex; flex-direction: column; }
+        .about-feature-copy { padding: 45px 5%; }
+        .about-feature-image { min-height: 270px; }
+        .about-feature-reverse .about-feature-image { order: 0; }
+        .about-feature-reverse .about-feature-copy { order: 1; }
+        .about-freight-heading { display: block; }
+        .about-cta-inner { align-items: flex-start; flex-direction: column; }
       }
-      @media (max-width: 450px) { .about-services-grid { grid-template-columns: 1fr; } }
-      @media (prefers-reduced-motion: reduce) { .about-service, .about-service::before, .warehouse-steps span { transition: none; } .warehouse-steps span:hover { transform: none; } .about-service:hover { transform: none; } }
-      .about-page .pagehead { position: relative; overflow: hidden; padding: 86px 0; }
-      .about-page .pagehead::after { content: ''; position: absolute; right: 6%; bottom: 0; width: min(28vw, 300px); height: 5px; background: #d60000; }
-      .about-page .pagehead h1 { max-width: 800px; }
-      .about-intro { display: flex; align-items: end; justify-content: space-between; gap: 36px; margin-bottom: 58px; }
-      .about-intro h2 { max-width: 650px; margin-bottom: 0; }
-      .about-intro > p { max-width: 290px; color: #536079; line-height: 1.7; padding-left: 20px; border-left: 3px solid #d60000; }
-      .about-capabilities .about-feature { gap: clamp(35px, 6vw, 85px); margin-bottom: 76px; }
-      .about-capabilities .about-photo { border-radius: 2px 36px 2px 2px; box-shadow: 12px 12px 0 #e8ecf6; }
-      .about-capabilities .about-feature-reverse .about-photo { border-radius: 36px 2px 2px 2px; box-shadow: -12px 12px 0 #e8ecf6; }
-      .about-photo img { transition: transform .7s ease; }
-      .about-feature:hover .about-photo img { transform: scale(1.035); }
-      .about-copy { padding: 16px 0; }
-      .about-index { display: inline-block; margin-bottom: 25px; color: #8993a8; font-size: 11px; font-weight: 800; letter-spacing: .16em; }
-      .about-copy h3 { margin-bottom: 18px; }
-      .about-services { position: relative; border-top: 1px solid #e0e5f0; }
-      .about-services h2 { margin-bottom: 0; }
-      .about-service { border-radius: 2px 18px 2px 2px; }
-      .about-principles .tile { border-top: 0; border-left: 3px solid #071764; box-shadow: 0 10px 30px #0717640c; }
-      .about-principles .tile:hover { border-left-color: #d60000; }
-      @media (max-width: 700px) {
-        .about-page .pagehead { padding: 55px 0; }
-        .about-intro { display: block; margin-bottom: 42px; }
-        .about-intro > p { margin-top: 20px; }
-        .about-capabilities .about-feature { gap: 28px; margin-bottom: 55px; }
-        .about-capabilities .about-photo, .about-capabilities .about-feature-reverse .about-photo { border-radius: 2px 25px 2px 2px; box-shadow: 8px 8px 0 #e8ecf6; }
-      }
-      @media (prefers-reduced-motion: reduce) { .about-photo img { transition: none; } .about-feature:hover .about-photo img { transform: none; } }
+      @media (max-width: 450px) { .about-freight-grid { grid-template-columns: 1fr; } .about-freight-item { border-right: 0; } }
+      @media (prefers-reduced-motion: reduce) { .about-feature-image img { transition: none; } .about-feature:hover .about-feature-image img { transform: none; } }
     `}</style>
   </div>
 }
