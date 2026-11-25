@@ -44,7 +44,7 @@ export default function TruckVideoSection(){
     </div>
     <div className="pt-video-story-content wrap">
       <div className="pt-video-panel"><span className="pt-video-eyebrow">PT · On the move</span><h2 id="pt-video-title">Every mile.<br/>A way forward.</h2><p>Freight transportation built around your cargo, your route and your next delivery.</p><Link to="/contact-us" className="btn">Plan your shipment <span aria-hidden="true">→</span></Link></div>
-      <div className="pt-video-panel pt-video-panel-last"><span className="pt-video-eyebrow">From pickup to destination</span><h3>Keep your business moving.</h3><p>Talk with our team about truckload, logistics and distribution support across Canada and into the US.</p><a href="tel:+16047772904" className="pt-video-phone">Call (604) 777-2904 <span aria-hidden="true">↗</span></a></div>
+
     </div>
   </section>
 }
