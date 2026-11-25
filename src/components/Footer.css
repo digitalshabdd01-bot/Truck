@@ -1,0 +1,20 @@
+.ptx-footer{background:#08182e;color:#f1f5ff;border-top:4px solid #d60000}
+.ptx-footer *{box-sizing:border-box}.ptx-footer-heading{display:flex;justify-content:space-between;align-items:center;gap:25px;padding-top:35px;padding-bottom:30px;border-bottom:1px solid #ffffff26}
+.ptx-eyebrow{display:block;color:#ff9ca7;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:9px}
+.ptx-footer-heading h2{font-size:clamp(24px,2.6vw,34px);margin:0;line-height:1.2}.ptx-footer-heading .btn{font-size:13px;flex-shrink:0}
+.ptx-footer-grid{display:grid;grid-template-columns:1.1fr .65fr 1.2fr;gap:50px;padding-top:32px;padding-bottom:35px}
+.ptx-footer-brand .brand{font-size:21px;white-space:normal}.ptx-footer-brand p{font-size:14px;color:#bfcbdf;line-height:1.7;margin:18px 0;max-width:300px}
+.ptx-careers{font-size:13px;font-weight:800;border-bottom:2px solid #d60000;padding-bottom:4px;display:inline-flex;gap:12px}
+.ptx-footer-grid h3{font-size:16px;margin:0 0 16px}.ptx-footer nav>a{display:block;width:fit-content;margin:10px 0;font-size:14px;position:relative}
+.ptx-footer nav>a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:#d60000;transition:width .2s}
+.ptx-footer nav>a:hover::after{width:100%}.ptx-footer a:hover{color:#ffadb6}.ptx-contact address{font-style:normal;display:grid;gap:16px}
+.ptx-contact address>a{font-size:14px;line-height:1.6;overflow-wrap:anywhere}.ptx-contact-label{display:block;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:.9px;color:#b6c3d9}
+.ptx-footer-bottom{background:#050e43;color:#e7ebf9}.ptx-footer-bottom>.wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:12px;padding-bottom:12px}
+.ptx-footer-bottom small{font-size:12px}.ptx-footer-bottom button{display:inline-flex;align-items:center;gap:12px;background:transparent;color:white;border:1px solid #ffffff66;cursor:pointer;border-radius:4px;padding:10px 14px;font-size:12px;min-height:44px}
+.ptx-footer-bottom button:hover{background:#ffffff18}.ptx-footer-bottom button span{transition:transform .2s}.ptx-footer-bottom button:hover span{transform:translateY(-3px)}
+.ptx-footer a:focus-visible,.ptx-footer button:focus-visible{outline:3px solid #d60000;outline-offset:4px}
+@media(max-width:800px){.ptx-footer-heading{align-items:flex-start;flex-direction:column}.ptx-footer-grid{grid-template-columns:1fr 1fr;gap:28px}.ptx-footer-brand{grid-column:1/-1}.ptx-footer-brand p{max-width:480px}}
+@media(max-width:480px){.ptx-footer-grid{grid-template-columns:1fr}.ptx-footer-brand{grid-column:auto}.ptx-footer-bottom>.wrap{flex-direction:column;align-items:flex-start}.ptx-footer nav>a{padding:6px 0}}
+@media(prefers-reduced-motion:reduce){.ptx-footer nav>a::after,.ptx-footer-bottom button span{transition:none}.ptx-footer-bottom button:hover span{transform:none}}
+
+.ptx-footer-heading h2,.ptx-footer-grid h3{color:#f1f5ff}.ptx-footer-brand .brand{color:#f1f5ff}.ptx-footer-brand .brandWords em{color:#ff9ca7}.ptx-footer-brand .mark{background:#18345d;color:white}.ptx-footer .btn:hover{color:#fff}.ptx-footer-bottom{background:#050f20}
