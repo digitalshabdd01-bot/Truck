@@ -1,0 +1,31 @@
+import Link from './Link.jsx'
+import './Footer.css'
+
+export default function Footer() {
+  function backToTop() {
+    const target = document.getElementById('main-content')
+    target?.focus({preventScroll: true})
+    window.scrollTo({top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'})
+  }
+
+  return <footer className="ptx-footer">
+    <div className="wrap ptx-footer-heading">
+      <div><span className="ptx-eyebrow">Your next shipment starts here</span><h2>Let’s keep your business moving.</h2></div>
+      <Link to="/contact-us" className="btn">Discuss your shipment <span aria-hidden="true">→</span></Link>
+    </div>
+    <div className="wrap ptx-footer-grid">
+      <div className="ptx-footer-brand">
+        <Link to="/" className="brand"><span className="mark">PT</span><span className="brandWords">Pillars <em>Transport</em></span></Link>
+        <p>Transportation, warehousing and distribution support, built around your freight needs.</p>
+        <Link to="/careers" className="ptx-careers">Explore careers <span aria-hidden="true">↗</span></Link>
+      </div>
+      <nav aria-label="Footer navigation"><h3>Explore</h3><Link to="/">Home</Link><Link to="/about">About us</Link><Link to="/careers">Careers</Link><Link to="/contact-us">Contact &amp; quotes</Link></nav>
+      <div className="ptx-contact"><h3>Connect with us</h3><address>
+        <a href="tel:+16042454033"><span className="ptx-contact-label">Call our team</span>604 245 4033</a>
+        <a href="mailto:service@pillarsnetwork.com"><span className="ptx-contact-label">Email us</span>service@pillarsnetwork.com</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=1425+Derwent+Way+Delta+BC+V3M+6N3+Canada" target="_blank" rel="noopener noreferrer"><span className="ptx-contact-label">Find us · Get directions ↗</span>2nd Floor, 1425 Derwent Way<br/>Delta, British Columbia V3M 6N3, Canada</a>
+      </address></div>
+    </div>
+    <div className="ptx-footer-bottom"><div className="wrap"><small>© {new Date().getFullYear()} PNT Logistics Inc. All rights reserved.</small><button type="button" onClick={backToTop}>Back to top <span aria-hidden="true">↑</span></button></div></div>
+  </footer>
+}

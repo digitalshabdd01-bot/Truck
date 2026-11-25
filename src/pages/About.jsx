@@ -13,5 +13,31 @@ return <div className="pta-page" ref={ref}>
 <section className="pta-intro pta-wrap" data-reveal><div className="pta-line"/><h2>About Pillars Transport</h2><div className="pta-intro-grid"><p>Pillars Transport is a Canadian transportation and logistics company, built on a simple foundation: move our customers’ freight safely, efficiently and with care. We combine an asset-based fleet with flexible logistics and distribution support to keep your supply chain moving across Canada and beyond.</p><ul>{highlights.map(item=><li key={item}>{item}</li>)}</ul></div></section>
 <div className="pta-features"><Feature number="01" title={<>Asset-Based<br/>Logistics</>} description="Our modern, company-owned fleet gives you reliable, consistent capacity and greater control over your freight. From regional lanes to cross-country moves, we deliver with a focus on safety, service and on-time performance." image="about-road-truck.webp" alt="Illustrative truck travelling on a highway at sunset"/><Feature number="02" title={<>Warehouse &amp;<br/>Distribution</>} description="More than transportation, we offer flexible warehouse and distribution solutions to help you store, manage and move inventory with confidence. Our facilities and experienced team provide the visibility, accuracy and responsiveness your business needs." image="about-warehouse.webp" alt="Illustrative warehouse with pallet racks and forklift" reverse/></div>
 <section className="pta-solutions pta-wrap" data-reveal><div className="pta-line"/><div className="pta-solutions-heading"><h2>Our Freight Solutions</h2><p>A comprehensive set of transportation and logistics services, built to fit your supply chain.</p></div><div className="pta-solutions-grid">{solutions.map(([kind,title])=><div key={kind} className="pta-solution"><Symbol kind={kind}/><h3>{title}</h3></div>)}</div></section>
+
+<section className="pta-process pta-wrap" aria-labelledby="pta-process-title" data-reveal>
+  <div className="pta-line"/><h2 id="pta-process-title">A clear path from pickup to delivery.</h2>
+  <p className="pta-section-lead">Tell us what needs to move. We will help you work through the details.</p>
+  <ol className="pta-process-grid">
+    <li><span>01</span><h3>Share your requirements</h3><p>Start with the origin, destination, cargo, timing and any special handling needs.</p></li>
+    <li><span>02</span><h3>Plan the shipment</h3><p>Discuss equipment, capacity and any storage or distribution support your shipment requires.</p></li>
+    <li><span>03</span><h3>Coordinate the journey</h3><p>Confirm pickup and delivery arrangements and keep communication clear as plans progress.</p></li>
+  </ol>
+</section>
+<section className="pta-coverage" aria-labelledby="pta-coverage-title">
+  <div className="pta-wrap pta-coverage-inner" data-reveal>
+    <div><div className="pta-kicker">Connected by the road<i/></div><h2 id="pta-coverage-title">Across Canada.<br/>Connected to the US.</h2></div>
+    <div><p>We support coast-to-coast freight needs in Canada and shipments to various states in the US. Contact our team to discuss availability for your route, equipment and schedule.</p><Link to="/contact-us" className="pta-text-link">Discuss your route <span aria-hidden="true">→</span></Link></div>
+  </div>
+</section>
+<section className="pta-faq pta-wrap" aria-labelledby="pta-faq-title" data-reveal>
+  <div><div className="pta-line"/><h2 id="pta-faq-title">Before your next shipment.</h2><p>Answers to help you start a conversation with our team.</p><Link to="/contact-us" className="pta-text-link">Ask us a question <span aria-hidden="true">→</span></Link></div>
+  <div className="pta-faq-list">
+    <details><summary>What information should I include in a quote request?</summary><p>Include the pickup and delivery locations, shipment date, cargo type, weight, dimensions and any loading or special handling requirements. These details help the team understand your needs.</p></details>
+    <details><summary>Can you help with warehousing and distribution?</summary><p>Our services include warehousing and distribution support. Tell us about your storage, cross-docking or shipment reworking requirements so we can discuss the available options.</p></details>
+    <details><summary>Do you handle different truckload requirements?</summary><p>Our freight solutions include truckload and less-than-truckload services. Share your cargo and route details with the team to discuss suitable equipment and capacity.</p></details>
+    <details><summary>How do I discuss a shipment to the US?</summary><p>Contact us with your Canadian origin, US destination, shipment details and timing. The team can discuss route availability and the information needed to plan the shipment.</p></details>
+  </div>
+</section>
+
 <section className="pta-cta"><div className="pta-wrap pta-cta-inner"><div><h2>Let’s move your business forward.</h2><p>Get a quote and see how Pillars Transport can support your transportation and logistics needs.</p></div><Link to="/contact-us" className="pta-btn">Get a quote <span aria-hidden="true">→</span></Link></div></section>
 </div>}
