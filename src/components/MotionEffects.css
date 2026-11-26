@@ -1,0 +1,49 @@
+@layer site {
+  @media (prefers-reduced-motion: no-preference) {
+    /* These cards now reveal when they enter the viewport. */
+    .careerValue.careerReveal { animation: none; }
+
+    .careerValue, .contactInfoCard, .jobCard, .tile, .pta-solution {
+      transition: translate .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    :is(.careerValue, .contactInfoCard, .jobCard, .tile, .pta-solution):is(:hover, :focus-within) {
+      translate: 0 -4px;
+      box-shadow: 0 14px 30px #07176418;
+    }
+
+    :is(.ptValueCard, .pthl-metric, .pta-solution) > svg,
+    .careerIcon, .contactInfoIcon, .phc-check, .pth-step-num {
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    :is(.ptValueCard, .pthl-metric, .pta-solution):is(:hover, :focus-within) > svg,
+    .careerValue:is(:hover, :focus-within) .careerIcon,
+    .contactInfoCard:is(:hover, :focus-within) .contactInfoIcon,
+    .phc-copy li:hover .phc-check,
+    .pth-steps li:is(:hover, :focus-within) .pth-step-num {
+      animation: pt-icon-nudge .65s ease;
+    }
+
+    :is(.fleetPrimary, .fleetSecondary, .phc-link, .pth-button, .pth-service-link, .pta-btn, .pta-text-link, .ptx-careers, .ptx-footer-heading .btn) > span[aria-hidden="true"] {
+      display: inline-block;
+      transition: translate .25s ease;
+    }
+
+    :is(.fleetPrimary, .fleetSecondary, .phc-link, .pth-button, .pth-service-link, .pta-btn, .pta-text-link, .ptx-careers, .ptx-footer-heading .btn):is(:hover, :focus-visible) > span[aria-hidden="true"] {
+      translate: 4px 0;
+    }
+
+    .fleetPrimary, .fleetSecondary, .btn {
+      transition: translate .2s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+    :is(.fleetPrimary, .fleetSecondary, .btn):active { translate: 0 1px; }
+  }
+
+  @keyframes pt-icon-nudge {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    35% { transform: translateY(-5px) rotate(-7deg); }
+    65% { transform: translateY(-2px) rotate(4deg); }
+  }
+}
