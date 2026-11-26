@@ -11,12 +11,12 @@ export default function Footer() {
   return <footer className="ptx-footer">
     <div className="wrap ptx-footer-heading">
       <div><span className="ptx-eyebrow">Your next shipment starts here</span><h2>Let’s keep your business moving.</h2></div>
-      <Link to="/contact-us" className="btn">Discuss your shipment <span aria-hidden="true">→</span></Link>
+      <a href="#/contact-us" className="btn">Discuss your shipment <span aria-hidden="true">→</span></a>
     </div>
     <div className="wrap ptx-footer-grid">
       <div className="ptx-footer-brand">
         <Link to="/" className="brand"><img className="pt-brand-image" src={import.meta.env.BASE_URL + 'images/pillars-transport-logo.webp'} alt="Pillars Transport" width="1600" height="852" /></Link>
-        <p>Transportation, warehousing and distribution support, built around your freight needs.</p>
+        <p>Transportation and logistics support, built around your freight needs.</p>
         <Link to="/careers" className="ptx-careers">Explore careers <span aria-hidden="true">↗</span></Link>
       </div>
       <nav aria-label="Footer navigation"><h3>Explore</h3><Link to="/">Home</Link><Link to="/about">About us</Link><Link to="/careers">Careers</Link><Link to="/contact-us">Contact &amp; quotes</Link></nav>
