@@ -37,7 +37,7 @@ export default function TruckVideoSection(){
   return <section ref={sectionRef} className="pt-video-story" aria-labelledby="pt-video-title">
     <div className="pt-video-sticky">
       <img className="pt-video-poster" src={import.meta.env.BASE_URL+'images/about-road-truck.webp'} alt="" />
-      {!failed&&<video ref={videoRef} className="pt-video-film" src={import.meta.env.BASE_URL+'videos/truck-moving-side.mp4'} muted loop playsInline preload="none" aria-hidden="true" onError={()=>setFailed(true)}/>}
+      {!failed&&<video ref={videoRef} className="pt-video-film" src={import.meta.env.BASE_URL+'videos/gemini-generated-truck.mp4'} muted loop playsInline preload="none" aria-hidden="true" onError={()=>setFailed(true)}/>}
       <div className="pt-video-shade"/>
 
     </div>
