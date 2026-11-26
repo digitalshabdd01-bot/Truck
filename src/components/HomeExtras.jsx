@@ -16,7 +16,7 @@ export function SolutionsSlider(){
  const count=cards.length;
  useEffect(()=>{const m=window.matchMedia('(prefers-reduced-motion: reduce)');const sync=()=>{setReduced(m.matches);if(m.matches)setPlaying(false)};sync();m.addEventListener?.('change',sync);return()=>m.removeEventListener?.('change',sync)},[]);
  useEffect(()=>{if(!stage.current)return;if(!('IntersectionObserver' in window)){setVisible(true);return}const ob=new IntersectionObserver(([e])=>setVisible(e.isIntersecting),{threshold:.15});ob.observe(stage.current);return()=>ob.disconnect()},[]);
- useEffect(()=>{if(!playing||hover||focus||reduced||!visible)return;const t=window.setInterval(()=>setIndex(i=>(i+1)%count),1000);return()=>window.clearInterval(t)},[playing,hover,focus,reduced,visible,count]);
+ useEffect(()=>{if(!playing||hover||focus||reduced||!visible)return;const t=window.setInterval(()=>setIndex(i=>(i+1)%count),1500);return()=>window.clearInterval(t)},[playing,hover,focus,reduced,visible,count]);
  const move=delta=>setIndex(i=>(i+delta+count)%count);
  const active=cards[index];
  return <section className="pth-solutions pth-services-v2 pth-coverflow" aria-labelledby="pth-solutions-title" ref={ref}><style>{`
