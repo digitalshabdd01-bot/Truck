@@ -21,7 +21,7 @@ export default function Home(){return <><section className="fleetHero" aria-labe
     <img src={import.meta.env.BASE_URL + 'images/pillars-fleet-hero.webp'} width="1672" height="303" alt="Illustrative view of Pillars Transport trailers and a truck at a freight terminal" fetchPriority="high" decoding="async"/>
   </div>
 </section>
-<CompanyHighlights/><TruckVideoSection/><Values/><SolutionsSlider/><BusinessFreight/><TransportBenefits/><ShipmentJourney/><HomeFAQ/><HomeCallouts/>{/* <CoverageMap/> temporarily hidden */}</>}
+<CompanyHighlights/><TruckVideoSection/><Values/><SolutionsSlider/><BusinessFreight/><TransportBenefits/><ShipmentJourney/><HomeFAQ/><HomeCallouts/><section aria-label="Our coverage" style={{background:'#fff',padding:'24px 0 40px'}}><div style={{width:'min(1280px,94%)',margin:'0 auto'}}><img src={import.meta.env.BASE_URL+'images/coverage-section.webp'} alt="Pillars Transport coverage across British Columbia, Alberta, Washington and Oregon" width="1648" height="928" loading="lazy" decoding="async" style={{display:'block',width:'100%',height:'auto'}}/></div></section>{/* <CoverageMap/> temporarily hidden */}</>}
 const values=[
 ['truck','True Professionals.','Over 20 years of experience moving freight across Canada and into the US.'],
 ['clock','We do it well, and we do it fast.','Living in the age of instant results, we understand the need for a sense of urgency. We waste no time getting your quotes, updates and arranging transport.'],
