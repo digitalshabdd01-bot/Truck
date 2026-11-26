@@ -26,6 +26,10 @@ export default function Footer() {
         <a href="https://www.google.com/maps/search/?api=1&query=1425+Derwent+Wy+Delta+BC+V3M+6N3" target="_blank" rel="noopener noreferrer"><span className="ptx-contact-label">Find us · Get directions ↗</span>1425 Derwent Wy<br/>Delta, BC V3M 6N3<br/>Province: British Columbia</a>
       </address></div>
     </div>
-    <div className="ptx-footer-bottom"><div className="wrap"><small>© {new Date().getFullYear()} PT Logistics Inc. All rights reserved.</small><button type="button" onClick={backToTop}>Back to top <span aria-hidden="true">↑</span></button></div></div>
+    <div className="ptx-footer-bottom"><div className="wrap"><small>
+        © {new Date().getFullYear()} PT Logistics Inc. All rights reserved.
+        <br />
+        Designed by <a href="https://shabddinnovations.in/" target="_blank" rel="noopener noreferrer">Shabdd Innovations</a>
+      </small><button type="button" onClick={backToTop}>Back to top <span aria-hidden="true">↑</span></button></div></div>
   </footer>
 }
