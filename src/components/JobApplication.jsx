@@ -3,7 +3,7 @@ import {jobs} from '../data/jobs.js'
 
 const maxBytes=5*1024*1024
 const allowed=['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document']
-function ApplicationField({label,name,type='text',required=true,children,wide=false}){return <label className={'field'+(wide?' wide':'')}>{label}{required?' *':''}{children||<input name={name} type={type} required={required} maxLength={type==='text'?150:undefined} min={type==='number'?0:undefined}/>}</label>}
+function ApplicationField({label,name,type='text',required=true,children,wide=false}){const numeric=type==='number'||type==='tel'||name==='countryCode';const clean=event=>{event.currentTarget.value=type==='number'?event.currentTarget.value.replace(/[^0-9]/g,''):event.currentTarget.value.replace(/[^0-9+()\\s-]/g,'')};return <label className={'field'+(wide?' wide':'')}>{label}{required?' *':''}{children||<input name={name} type={name==='countryCode'?'tel':type} required={required} maxLength={type==='text'?150:undefined} min={type==='number'?0:undefined} inputMode={numeric?(type==='number'?'numeric':'tel'):undefined} pattern={numeric&&type!=='number'?'[0-9+()\\s-]{7,20}':undefined} onInput={numeric?clean:undefined}/>}</label>}
 function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=reject;reader.readAsDataURL(file)})}
 
 export default function JobApplication({job}){

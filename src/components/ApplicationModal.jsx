@@ -1,0 +1,5 @@
+import {useEffect} from 'react'
+import JobApplicationForm from './JobApplicationForm.jsx'
+import './ApplicationModal.css'
+
+export default function ApplicationModal({job,onClose}){useEffect(()=>{const closeOnEscape=e=>{if(e.key==='Escape')onClose()};document.addEventListener('keydown',closeOnEscape);const previous=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.removeEventListener('keydown',closeOnEscape);document.body.style.overflow=previous}},[onClose]);return <div className="application-modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}><section className="application-modal" role="dialog" aria-modal="true" aria-labelledby="application-modal-title"><button className="application-modal-close" type="button" onClick={onClose} aria-label="Close application form">×</button><div className="eyebrow">Join the PT Logistics team</div><h2 id="application-modal-title">Apply{job?.title?` for ${job.title}`:''}</h2><p className="application-modal-intro">Tell us about your experience and how you could contribute to the team.</p><JobApplicationForm job={job}/></section></div>}

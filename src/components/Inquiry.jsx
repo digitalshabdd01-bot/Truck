@@ -3,7 +3,9 @@ import {useState} from 'react'
 const submitEndpoint='/api/contact'
 
 function Field({label,name,type='text',required=true,options,wide=false}){
-  return <label className={'field'+(wide?' wide':'')}>{label}{required?' *':''}{options?<select name={name} required={required} defaultValue=""><option value="">Select an option</option>{options.map(o=><option key={o}>{o}</option>)}</select>:type==='textarea'?<textarea name={name} required={required} maxLength={3000}/>:<input name={name} type={type} required={required} maxLength={type==='number'?undefined:150} min={type==='number'?0:undefined} step={type==='number'?1:undefined} pattern={type==='tel'?'[0-9+()\\s-]{7,20}':undefined} inputMode={type==='tel'?'tel':undefined}/>}</label>
+  const numeric=type==='number'||type==='tel'
+  const clean=event=>{event.currentTarget.value=type==='number'?event.currentTarget.value.replace(/[^0-9]/g,''):event.currentTarget.value.replace(/[^0-9+()\\s-]/g,'')}
+  return <label className={'field'+(wide?' wide':'')}>{label}{required?' *':''}{options?<select name={name} required={required} defaultValue=""><option value="">Select an option</option>{options.map(o=><option key={o}>{o}</option>)}</select>:type==='textarea'?<textarea name={name} required={required} maxLength={3000}/>:<input name={name} type={type} required={required} maxLength={type==='number'?undefined:150} min={type==='number'?0:undefined} step={type==='number'?1:undefined} pattern={type==='tel'?'[0-9+()\\s-]{7,20}':undefined} inputMode={numeric?(type==='number'?'numeric':'tel'):undefined} onInput={numeric?clean:undefined}/>}</label>
 }
 
 export default function Inquiry({career=false}){

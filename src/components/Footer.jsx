@@ -19,7 +19,7 @@ export default function Footer() {
         <p>Transportation and logistics support, built around your freight needs.</p>
         <Link to="/careers" className="ptx-careers">Explore careers <span aria-hidden="true">↗</span></Link>
       </div>
-      <nav aria-label="Footer navigation"><h3>Explore</h3><Link to="/">Home</Link><Link to="/about">About us</Link><Link to="/careers">Careers</Link><Link to="/contact-us">Contact &amp; quotes</Link></nav>
+      <nav aria-label="Footer navigation"><h3>Explore</h3><Link to="/">Home</Link><Link to="/about">About us</Link><Link to="/careers">Careers</Link><Link to="/contact-us">Contact &amp; quotes</Link><Link to="/terms">Terms &amp; Conditions</Link><Link to="/privacy">Privacy Policy</Link></nav>
       <div className="ptx-contact"><h3>Connect with us</h3><address>
         <a href="tel:+16047772904"><span className="ptx-contact-label">Call our team</span>(604) 777-2904</a>
         <a href="mailto:service@pillartransport.com"><span className="ptx-contact-label">Email us</span>service@pillartransport.com</a>
