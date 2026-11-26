@@ -1,3 +1,4 @@
+@layer site {
 /* About page only: reference-matched compact layout */
 .pta-page{--pta-navy:#08182e;--pta-red:#d6001c;color:var(--pta-navy);background:#fff;overflow:hidden;font-size:15px;line-height:1.5}
 .pta-page *{box-sizing:border-box}.pta-wrap{width:min(1100px,89%);margin:0 auto}.pta-page h1,.pta-page h2,.pta-page h3{color:inherit;font-weight:800;letter-spacing:-.035em;margin:0}.pta-page p{margin:0;color:#202632}
@@ -47,3 +48,5 @@
 .pta-testimonial-grid figcaption{padding-top:16px;border-top:1px solid #e1e7ef;font-size:13px;font-weight:800}
 .pta-testimonial-grid figcaption span{display:block;font-size:12px;color:#657086;font-weight:400;margin-top:4px}
 @media(max-width:700px){.pta-testimonial-grid{grid-template-columns:1fr}.pta-testimonials{padding:35px 0}}
+
+}

@@ -1,3 +1,4 @@
+@layer site {
 /* Original supplied logo, shared by header and footer. */
 .brand{display:inline-flex;align-items:center;justify-content:center;position:relative;width:210px;max-width:100%;height:auto;flex:0 1 210px;aspect-ratio:1600/852;background:#fff;border-radius:4px;padding:5px;line-height:0}
 .brand::after{content:none}
@@ -13,3 +14,5 @@
 .nav .brand>img.pt-brand-image{width:100%;height:auto;max-height:70px;object-fit:contain}
 @media(max-width:800px){.nav .brand{width:116px;flex-basis:116px}.nav .brand>img.pt-brand-image{max-height:62px}}
 @media(max-width:390px){.nav .brand{width:104px;flex-basis:104px}.nav .brand>img.pt-brand-image{max-height:55px}}
+
+}

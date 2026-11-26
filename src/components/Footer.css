@@ -1,3 +1,4 @@
+@layer site {
 .ptx-footer{background:#08182e;color:#f1f5ff;border-top:4px solid #d60000}
 .ptx-footer *{box-sizing:border-box}.ptx-footer-heading{display:flex;justify-content:space-between;align-items:center;gap:25px;padding-top:35px;padding-bottom:30px;border-bottom:1px solid #ffffff26}
 .ptx-eyebrow{display:block;color:#ff9ca7;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:9px}
@@ -18,3 +19,5 @@
 @media(prefers-reduced-motion:reduce){.ptx-footer nav>a::after,.ptx-footer-bottom button span{transition:none}.ptx-footer-bottom button:hover span{transform:none}}
 
 .ptx-footer-heading h2,.ptx-footer-grid h3{color:#f1f5ff}.ptx-footer-brand .brand{color:#f1f5ff}.ptx-footer-brand .brandWords em{color:#ff9ca7}.ptx-footer-brand .mark{background:#18345d;color:white}.ptx-footer .btn:hover{color:#fff}.ptx-footer-bottom{background:#050f20}
+
+}
