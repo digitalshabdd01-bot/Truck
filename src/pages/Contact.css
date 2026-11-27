@@ -5,4 +5,6 @@
 @media(max-width:900px){.contactCards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){.contactSection{padding-top:48px;padding-bottom:48px}.contactForm .form{padding:22px}.contactCards{grid-template-columns:1fr}.contactMap{width:92%;min-height:220px;margin-bottom:48px}.contact-road-truck{right:1%;opacity:.24}.contact-road-truck svg{width:48px}}
 @media(prefers-reduced-motion:reduce){.contact-road-truck{animation:none;transform:rotate(90deg)}}
+
+.contactFormPanel{height:100%}.contactFormPanel[hidden]{display:none!important}.contactFormChoices{flex-wrap:wrap;gap:12px}.contactFormChoices .btn{min-width:160px}.contactFormPanel textarea{resize:vertical}#contact-form-panel{scroll-margin-top:24px}
 }
