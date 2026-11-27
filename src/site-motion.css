@@ -1,10 +1,11 @@
 .site-road-truck{position:fixed;top:0;right:3px;z-index:30;color:#d60000;opacity:1;pointer-events:none;transform:scaleX(-1) rotate(90deg);transform-origin:center}.site-road-truck svg{width:76px;height:auto;filter:drop-shadow(0 5px 8px #07176466)}@media(max-width:800px){.site-road-truck{right:3px;opacity:1}.site-road-truck svg{width:60px}}
-/* Quote pennant follows the scroll truck without changing its dimensions. */
-.site-road-quote{position:fixed;top:0;left:0;z-index:29;visibility:hidden;display:flex;align-items:center;justify-content:center;width:110px;min-height:44px;padding:0 5px 0 0;box-sizing:border-box;cursor:pointer;text-decoration:none;pointer-events:auto}
-.site-road-quote span{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:32px;padding:5px 12px 5px 7px;box-sizing:border-box;background:linear-gradient(105deg,#b90000,#e60000 55%,#c90000);color:#fff;font-size:11px;font-weight:800;line-height:1.2;white-space:nowrap;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,8px 50%);transform-origin:right center;filter:none}
-.site-road-quote::after{content:"";position:absolute;right:0;top:50%;width:8px;height:2px;background:#a9b2c6;transform:translateY(-50%);pointer-events:none}
+/* Vertical quote pennant trails directly behind the downward-facing truck. */
+.site-road-quote{position:fixed;top:0;left:0;z-index:29;visibility:hidden;display:flex;align-items:center;justify-content:center;width:44px;height:88px;padding:0 0 6px;box-sizing:border-box;cursor:pointer;text-decoration:none;pointer-events:auto}
+.site-road-quote span{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;width:30px;height:100%;padding:10px 3px 5px;box-sizing:border-box;writing-mode:vertical-rl;text-orientation:mixed;background:linear-gradient(165deg,#b90000,#e60000 55%,#c90000);color:#fff;font-size:11px;font-weight:800;line-height:1.2;white-space:nowrap;clip-path:polygon(0 0,50% 8px,100% 0,100% 100%,0 100%);transform-origin:bottom center}
+.site-road-quote i{display:inline-block;writing-mode:horizontal-tb;transform:rotate(90deg)}
+.site-road-quote::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:7px;background:#a9b2c6;transform:translateX(-50%);pointer-events:none}
 .site-road-quote:hover span,.site-road-quote:focus-visible span{background:#b90000;animation-play-state:paused}
-.site-road-quote:focus-visible{outline:2px solid #071764;outline-offset:2px;border-radius:4px}
-@keyframes pt-road-flag-wave{0%,100%{transform:perspective(150px) rotateY(0deg) skewY(-2deg)}25%{transform:perspective(150px) rotateY(-9deg) skewY(4deg)}50%{transform:perspective(150px) rotateY(5deg) skewY(-4deg)}75%{transform:perspective(150px) rotateY(-5deg) skewY(2deg)}}
+.site-road-quote:focus-visible{outline:2px solid #071764;outline-offset:1px;border-radius:4px}
+@keyframes pt-road-flag-wave{0%,100%{transform:perspective(160px) rotateX(0deg) skewX(-3deg)}25%{transform:perspective(160px) rotateX(-8deg) skewX(4deg)}50%{transform:perspective(160px) rotateX(5deg) skewX(-4deg)}75%{transform:perspective(160px) rotateX(-5deg) skewX(2deg)}}
 @media(prefers-reduced-motion:no-preference){.site-road-quote span{animation:pt-road-flag-wave 2s ease-in-out infinite}}
-@media(max-width:800px){.site-road-quote{width:94px}.site-road-quote span{font-size:10px;min-height:28px;padding-right:8px}}
+@media(max-width:800px){.site-road-quote{height:80px}.site-road-quote span{width:26px;font-size:10px}}
