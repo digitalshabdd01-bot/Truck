@@ -9,13 +9,13 @@ import './contact-map-overrides.css'
 
 export default function Contact(){
   return <div className="contact-page-shell">
-    <Heading tag="Contact / Start a conversation" title="Let’s talk freight.">Tell us what you need to move, where it is going, and how we can help.</Heading>
+    <Heading tag="Contact / Start a conversation" title="Let’s talk freight.">Connect with our transportation team to discuss your cargo requirements, destination and preferred delivery schedule.</Heading>
     <section className="section contactSection">
       <div className="wrap contactStack">
         <div className="contactIntro">
           <div className="eyebrow">Get in touch</div>
           <h2>Start with a conversation.</h2>
-          <p>For shipment enquiries, include origin, destination, timing and cargo details in your message.</p>
+          <p>For freight enquiries, please include the shipment origin and destination, cargo specifications, preferred dates and any special handling requirements to help our team assess suitable transportation options.</p>
           <div className="actions"><Link className="btn outline" to="/careers">Looking for a career? →</Link></div>
         </div>
         <div className="contactMapForm"><CoverageNetwork/><div className="contactForm"><Inquiry/></div></div>
