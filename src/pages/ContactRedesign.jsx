@@ -40,7 +40,7 @@ export default function Contact(){
   return <div className="contact-page-shell">
     <Heading tag="Contact / Start a conversation" title="Let’s talk freight.">Connect with our transportation team to discuss your cargo requirements, destination and preferred delivery schedule.</Heading>
     <section className="section contactSection">
-      <div className="wrap contactStack">
+      <div className={'wrap contactStack'+(formMode==='quote'?' contactQuoteLayout':'')}>
         <div className="contactIntro">
           <div className="eyebrow">Get in touch</div>
           <h2>Start with a conversation.</h2>
