@@ -23,7 +23,7 @@ const facts = [
     icon: "globe",
   },
   {
-    number: 4,
+    number: 5,
     suffix: "",
     label: "Freight Solutions",
     detail: "One connected team",
