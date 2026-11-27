@@ -10,7 +10,7 @@ import {SolutionsSlider,ShipmentJourney} from '../components/HomeExtras.jsx'
 export default function Home(){return <><section className="fleetHero" aria-labelledby="fleet-title">
   <div className="wrap fleetHeroCopy">
     <div className="fleetEyebrow">Freight · Transportation · Logistics</div>
-    <h1 id="fleet-title">Delivering More.<br/><span>Moving Forward.</span></h1>
+    <h1 id="fleet-title">Built for the Load.<br/><span>Driven by Trust.</span></h1>
     <p>Asset-based freight transportation and coordinated logistics solutions connecting businesses across Canada and the United States.</p>
   </div>
   <div className="fleetPhoto">
