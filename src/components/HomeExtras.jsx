@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react'
 import Link from './Link.jsx'
 import './HomeExtras.css'
 
-const slides=[['Asset-Based Logistics','Asset-based transportation designed to provide dependable capacity, greater shipment control and consistent service.','about-road-truck.webp'],['Truckload & Freight Solutions','Full truckload and less-than-truckload solutions aligned with your cargo volume, delivery schedule and transportation requirements.','about-mountain-truck.webp'],['Supply Chain & Logistics Support','Integrated freight coordination aligning equipment, distribution and delivery requirements with your supply chain priorities.','pillars-fleet-hero.webp']]
+const slides=[['Asset-Based Logistics','Asset-based transportation designed to provide dependable capacity, greater shipment control and consistent service.','about-road-truck.webp'],['Truckload & Freight Solutions','Full truckload transportation solutions aligned with your cargo volume, delivery schedule and operational requirements.','about-mountain-truck.webp'],['Supply Chain & Logistics Support','Integrated freight coordination aligning equipment, distribution and delivery requirements with your supply chain priorities.','pillars-fleet-hero.webp']]
 const steps=[['01','Share your shipment details','Provide your shipment origin, destination, cargo specifications and preferred transportation schedule.'],['02','Plan the right solution','Align equipment, freight capacity and route planning with your operational requirements.'],['03','Coordinate your delivery','Confirm transportation arrangements and maintain clear communication throughout the shipment journey.']]
 const asset=name=>import.meta.env.BASE_URL+'images/'+name
 export function SolutionsSlider(){
