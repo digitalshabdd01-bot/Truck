@@ -3,7 +3,7 @@ import TruckVideoSection from '../components/TruckVideoSection.jsx'
 import Link from '../components/Link.jsx'
 import {BusinessFreight,TransportBenefits,HomeFAQ} from '../components/HomeContent.jsx'
 import CompanyHighlights from '../components/CompanyHighlights.jsx'
-import {SolutionsSlider,ShipmentJourney,HomeCallouts} from '../components/HomeExtras.jsx'
+import {SolutionsSlider,ShipmentJourney} from '../components/HomeExtras.jsx'
 
 
 
@@ -21,7 +21,7 @@ export default function Home(){return <><section className="fleetHero" aria-labe
     <img src={import.meta.env.BASE_URL + 'images/pillars-fleet-hero.webp'} width="1672" height="303" alt="Illustrative view of Pillars Transport trailers and a truck at a freight terminal" fetchPriority="high" decoding="async"/>
   </div>
 </section>
-<CompanyHighlights/><TruckVideoSection/><Values/><SolutionsSlider/><BusinessFreight/><TransportBenefits/><ShipmentJourney/><HomeFAQ/><HomeCallouts/><CoverageNetwork/></>}
+<CompanyHighlights/><TruckVideoSection/><Values/><SolutionsSlider/><BusinessFreight/><TransportBenefits/><ShipmentJourney/><HomeFAQ/><CoverageNetwork/></>}
 const values=[
 ['truck','True Professionals.','Over 20 years of experience moving freight across Canada and into the US.'],
 ['clock','We do it well, and we do it fast.','Living in the age of instant results, we understand the need for a sense of urgency. We waste no time getting your quotes, updates and arranging transport.'],
