@@ -12,7 +12,7 @@ const facts = [
     number: 14,
     suffix: "+",
     label: "Coverage Locations",
-    detail: "Across Western Canada",
+    detail: "Across Western Canada and America",
     icon: "pin",
   },
   {
