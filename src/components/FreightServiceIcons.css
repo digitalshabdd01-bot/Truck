@@ -1,0 +1,28 @@
+/* Shared service artwork: scoped to the five freight icons only. */
+.pt-service-art .pt-icon-motion { transform-box: fill-box; transform-origin: center; }
+.pt-service-art .pt-icon-panel { transition: fill .3s ease, stroke .3s ease; }
+@keyframes pt-art-drive { 0%,100% {transform:translateX(0)} 45% {transform:translateX(4px)} }
+@keyframes pt-art-cold { from {transform:rotate(0deg)} to {transform:rotate(60deg)} }
+@keyframes pt-art-check { 0%,100% {transform:scale(1)} 45% {transform:scale(1.18)} }
+@keyframes pt-art-route { from {stroke-dashoffset:24} to {stroke-dashoffset:0} }
+@keyframes pt-art-speed { 0%,100% {transform:rotate(0deg)} 45% {transform:rotate(32deg)} }
+@keyframes pt-art-flash { 0%,100% {opacity:1} 45% {opacity:.45} }
+@media (prefers-reduced-motion: no-preference) {
+  .pth-service-card:hover .pt-service-art .pt-icon-panel,
+  .pt-service-catalog .tile:hover .pt-service-art .pt-icon-panel {fill:#fff0f0;stroke:#f4baba}
+  .pth-service-card:hover .pt-art-dry .pt-icon-motion,
+  .pt-service-catalog .tile:hover .pt-art-dry .pt-icon-motion {animation:pt-art-drive .8s ease-in-out}
+  .pth-service-card:hover .pt-art-cold .pt-icon-motion,
+  .pt-service-catalog .tile:hover .pt-art-cold .pt-icon-motion {animation:pt-art-cold .85s ease-in-out}
+  .pth-service-card:hover .pt-art-dedicated .pt-icon-motion,
+  .pt-service-catalog .tile:hover .pt-art-dedicated .pt-icon-motion {animation:pt-art-check .65s ease-in-out}
+  .pth-service-card:hover .pt-art-logistics .pt-icon-route,
+  .pt-service-catalog .tile:hover .pt-art-logistics .pt-icon-route {animation:pt-art-route .8s linear}
+  .pth-service-card:hover .pt-art-expedited .pt-icon-needle,
+  .pt-service-catalog .tile:hover .pt-art-expedited .pt-icon-needle {animation:pt-art-speed .8s ease-in-out}
+  .pth-service-card:hover .pt-art-expedited .pt-icon-flash,
+  .pt-service-catalog .tile:hover .pt-art-expedited .pt-icon-flash {animation:pt-art-flash .8s ease-in-out}
+}
+@media (prefers-reduced-motion: reduce) {
+ .pt-service-art .pt-icon-panel {transition:none}
+}
