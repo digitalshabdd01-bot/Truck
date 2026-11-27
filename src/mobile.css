@@ -18,13 +18,14 @@
     align-items: center;
     padding: 10px 0;
     min-height: 92px;
+    gap: 12px;
   }
   .nav .brand {
-    width: 145px;
-    flex-basis: 145px;
+    width: 120px;
+    flex: 0 1 120px;
   }
   .nav .brand > img.pt-brand-image {
-    max-height: 78px;
+    max-height: 64px;
   }
   .menu {
     display: grid;
@@ -40,6 +41,10 @@
     position: relative;
     z-index: 4;
     padding-top: 12px;
+  }
+  .nav .menu {
+    flex: 0 0 46px;
+    margin-right: 46px;
   }
   .menu::before {
     content: "";
@@ -148,11 +153,11 @@
 
 @media (max-width: 480px) {
   .nav .brand {
-    width: 140px;
-    flex-basis: 140px;
+    width: 112px;
+    flex-basis: 112px;
   }
   .nav .brand > img.pt-brand-image {
-    max-height: 76px;
+    max-height: 60px;
   }
   .top {
     font-size: 9px;
