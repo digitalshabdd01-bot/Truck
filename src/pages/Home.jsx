@@ -13,8 +13,8 @@ export default function Home(){return <><section className="fleetHero" aria-labe
     <h1 id="fleet-title">Delivering More.<br/><span>Moving Forward.</span></h1>
     <p>Reliable freight and transportation solutions across Canada and the United States.</p>
     <div className="fleetActions">
-      <Link to="/contact-us" className="fleetPrimary">Get a Quote <span aria-hidden="true">›</span></Link>
-      <Link to="/careers" className="fleetSecondary">Explore Careers <span aria-hidden="true">›</span></Link>
+      <Link to="/contact-us" className="fleetPrimary">Get a Quote <span aria-hidden="true">→</span></Link>
+      <Link to="/careers" className="fleetSecondary">Explore Careers <span aria-hidden="true">→</span></Link>
     </div>
   </div>
   <div className="fleetPhoto">
