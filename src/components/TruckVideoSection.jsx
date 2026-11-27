@@ -42,7 +42,7 @@ export default function TruckVideoSection(){
 
     </div>
     <div className="pt-video-story-content wrap">
-      <div className="pt-video-panel"><span className="pt-video-eyebrow">PT · On the move</span><h2 id="pt-video-title">Every mile.<br/>A way forward.</h2><p>Freight transportation built around your cargo, your route and your next delivery.</p><Link to="/contact-us" className="btn">Plan your shipment <span aria-hidden="true">→</span></Link></div>
+      <div className="pt-video-panel"><span className="pt-video-eyebrow">PT · On the move</span><h2 id="pt-video-title">Every mile.<br/>A way forward.</h2><p>Dependable freight transportation supported by disciplined planning, responsive communication and a commitment to your delivery requirements.</p><Link to="/contact-us" className="btn">Plan your shipment <span aria-hidden="true">→</span></Link></div>
 
     </div>
   </section>
