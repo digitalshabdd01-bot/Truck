@@ -5,11 +5,7 @@ import {fileURLToPath} from 'node:url'
 
 const root=process.cwd()
 const port=Number(process.env.PORT||8787)
-<<<<<<< HEAD
-const recipient=process.env.CONTACT_TO||'service@pillarsnetwork.com'
-=======
 const recipient=process.env.CONTACT_TO||'service@pillartransport.com'
->>>>>>> b4c227e98f7b39bd1b24b15c153d51b51574e36d
 const from=process.env.CONTACT_FROM||'Pillars Transport <onboarding@resend.dev>'
 
 function sendJson(res,status,payload){res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(payload))}
@@ -31,6 +27,16 @@ const server=createServer(async(req,res)=>{
       const data=await readBody(req)
       if(!data.firstName||!data.lastName||!data.email)return sendJson(res,400,{error:'Please complete the required fields.'})
       await sendEmail(data)
+      return sendJson(res,200,{success:true})
+    }
+    if(req.method==='POST'&&req.url==='/api/quote'){
+      const data=await readBody(req)
+      const fields=['shipper','receiver','consignmentDescription','serviceLevel','email']
+      if(fields.some(field=>typeof data[field]!=='string'||!data[field].trim()||data[field].length>(field==='email'?254:3000))||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim()))
+        return sendJson(res,400,{error:'Please complete all quote fields and provide a valid email address.'})
+      const quote=Object.fromEntries(fields.map(field=>[field,data[field].trim()]))
+      quote._subject='New freight quote request — Pillars Transport'
+      await sendEmail(quote)
       return sendJson(res,200,{success:true})
     }
     if(req.method==='POST'&&req.url==='/api/applications'){
