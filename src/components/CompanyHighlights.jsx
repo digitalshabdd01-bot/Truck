@@ -137,6 +137,23 @@ export default function CompanyHighlights() {
               </span>
               <span className="pthl-label">{label}</span>
               <span className="pthl-detail">{detail}</span>
+              {icon === "award" ? (
+                <a className="pthl-card-target" href="#/about" aria-label="Years of Experience — About Us" />
+              ) : (
+                <button
+                  className="pthl-card-target"
+                  type="button"
+                  aria-label={label + (icon === "truck" ? " — Our Services" : " — Coverage Map")}
+                  onClick={() => {
+                    const heading = document.getElementById(icon === "truck" ? "pth-solutions-title" : "pts-title");
+                    if (!heading) return;
+                    const section = heading.closest("section") || heading;
+                    section.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+                    heading.setAttribute("tabindex", "-1");
+                    heading.focus({ preventScroll: true });
+                  }}
+                />
+              )}
             </div>
           ))}
         </div>
