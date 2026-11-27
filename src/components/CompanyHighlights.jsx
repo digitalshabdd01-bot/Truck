@@ -111,8 +111,7 @@ export default function CompanyHighlights() {
           <span className="pthl-kicker">THE PILLARS STANDARD</span>
           <h2>Moving business forward.</h2>
           <p>
-            Experience, reach and capability—connected by a team that
-            understands the road ahead.
+            Industry experience, regional expertise and coordinated freight capabilities—supported by a team committed to dependable service.
           </p>
         </div>
         <div className="pthl-grid">
