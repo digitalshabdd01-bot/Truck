@@ -31,10 +31,14 @@ const server=createServer(async(req,res)=>{
     }
     if(req.method==='POST'&&req.url==='/api/quote'){
       const data=await readBody(req)
-      const fields=['shipper','receiver','consignmentDescription','serviceLevel','email']
-      if(fields.some(field=>typeof data[field]!=='string'||!data[field].trim()||data[field].length>(field==='email'?254:3000))||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim()))
-        return sendJson(res,400,{error:'Please complete all quote fields and provide a valid email address.'})
-      const quote=Object.fromEntries(fields.map(field=>[field,data[field].trim()]))
+      const required=['shipperName','shipperAddress','shipperCityProvince','shipperPostalCode','receiverName','receiverAddress','receiverCityProvince','receiverPostalCode','consignmentDescription','serviceLevel','email']
+      const optional=['shipperRef','shipperReference','receiverRef','receiverReference']
+      const labels={shipperName:'Shipper — Name',shipperAddress:'Shipper — Address',shipperCityProvince:'Shipper — City / Province',shipperPostalCode:'Shipper — Postal Code',shipperRef:'Shipper — Ref #',shipperReference:'Shipper — Reference #',receiverName:'Consignee — Name',receiverAddress:'Consignee — Address',receiverCityProvince:'Consignee — City / Province',receiverPostalCode:'Consignee — Postal Code',receiverRef:'Consignee — Ref #',receiverReference:'Consignee — Reference #',consignmentDescription:'Description of Consignment',serviceLevel:'Level of Service',email:'Contact email'}
+      const services=['Dry Van','Refrigerated','Dedicated','Logistics','Expedited']
+      const maxLength=field=>field==='consignmentDescription'?3000:field==='email'?254:field.endsWith('Address')?500:field.endsWith('PostalCode')?20:150
+      if(!data||typeof data!=='object'||required.some(field=>typeof data[field]!=='string'||!data[field].trim()||data[field].length>maxLength(field))||optional.some(field=>data[field]!=null&&(typeof data[field]!=='string'||data[field].length>maxLength(field)))||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())||!services.includes(data.serviceLevel.trim()))
+        return sendJson(res,400,{error:'Please complete all required shipment fields and provide a valid email address and service level.'})
+      const quote=Object.fromEntries([...required,...optional].filter(field=>typeof data[field]==='string'&&data[field].trim()).map(field=>[field==='email'?'email':labels[field],data[field].trim()]))
       quote._subject='New freight quote request — Pillars Transport'
       await sendEmail(quote)
       return sendJson(res,200,{success:true})
