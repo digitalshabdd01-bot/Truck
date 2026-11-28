@@ -10,10 +10,22 @@
     <meta name="theme-color" content="#071764" />
     <link rel="icon" href="/favicon.jpg" type="image/jpeg" />
     <title>Pillars Transport</title>
+    <!-- The widget's universal reset is isolated in the local stylesheet. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="/widget/pillars-chatbot.css" />
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-   <script src="https://chatbot.shabddtechnology.in/widget/loader.js"data-widget-key="WGT_2JDLS4FQ156EMBMN"></script>
+   <script>
+      window.ChatbotConfig = {
+        widgetKey: "WGT_2JDLS4FQ156EMBMN",
+        apiUrl: "https://chatbot.shabddtechnology.in/api/widget",
+        domain: null,
+        showToggleOnError: false
+      };
+    </script>
+    <script src="https://chatbot.shabddtechnology.in/widget/chatbot.js?v=voice-player" defer></script>
   </body>
 </html>
