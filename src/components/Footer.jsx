@@ -28,7 +28,7 @@ export default function Footer() {
     </div>
     <div className="ptx-footer-bottom">
       <div className="wrap">
-        <small className="ptx-footer-credit">Designed by <a href="https://shabddinnovations.in/" target="_blank" rel="noopener noreferrer">Shabdd Innovations</a></small>
+        <small className="ptx-footer-credit"> <a href="https://shabddinnovations.in/" target="_blank" rel="noopener noreferrer"> powered by shabdd innoavtions LLP</a></small>
         <small>© {new Date().getFullYear()} PT Logistics Inc. All rights reserved.</small>
         <button type="button" onClick={backToTop}>Back to top <span aria-hidden="true">↑</span></button>
       </div>
