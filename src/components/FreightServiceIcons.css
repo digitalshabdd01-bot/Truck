@@ -1,7 +1,8 @@
 /* Shared service artwork: scoped to the five freight icons only. */
 .pt-service-art .pt-icon-motion { transform-box: fill-box; transform-origin: center; }
-.pt-art-cold { display:block; width:100%; height:100%; object-fit:cover; border-radius:27px; }
+.pt-art-cold { display:block; width:100%; height:100%; box-sizing:border-box; padding:4px; object-fit:cover; border:1.5px solid #dce3f1; border-radius:27px; background:#f1f4fb; transition:transform .25s ease, background .3s ease, border-color .3s ease; }
 .pt-service-catalog .pt-art-cold { width:100px; height:100px; margin:0 auto 18px; }
+@keyframes pt-art-refrigerated { 0%,100% { transform:translateY(0) rotate(0deg) } 45% { transform:translateY(-3px) rotate(-1deg) } 70% { transform:translateY(0) rotate(1deg) } }
 .pt-service-art .pt-icon-panel { transition: fill .3s ease, stroke .3s ease; }
 @keyframes pt-art-drive { 0%,100% {transform:translateX(0)} 45% {transform:translateX(4px)} }
 @keyframes pt-art-cold { from {transform:rotate(0deg)} to {transform:rotate(60deg)} }
@@ -12,6 +13,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .pth-service-card:hover .pt-service-art .pt-icon-panel,
   .pt-service-catalog .tile:hover .pt-service-art .pt-icon-panel {fill:#fff0f0;stroke:#f4baba}
+  .pth-service-card:hover .pt-art-cold,
+  .pt-service-catalog .tile:hover .pt-art-cold { animation:pt-art-refrigerated .8s ease-in-out; background:#fff0f0; border-color:#f4baba }
   .pth-service-card:hover .pt-art-dry .pt-icon-motion,
   .pt-service-catalog .tile:hover .pt-art-dry .pt-icon-motion {animation:pt-art-drive .8s ease-in-out}
   .pth-service-card:hover .pt-art-cold .pt-icon-motion,
