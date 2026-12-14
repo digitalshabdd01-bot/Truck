@@ -1,5 +1,7 @@
 /* Shared service artwork: scoped to the five freight icons only. */
 .pt-service-art .pt-icon-motion { transform-box: fill-box; transform-origin: center; }
+.pt-art-cold { display:block; width:100%; height:100%; object-fit:cover; border-radius:27px; }
+.pt-service-catalog .pt-art-cold { width:100px; height:100px; margin:0 auto 18px; }
 .pt-service-art .pt-icon-panel { transition: fill .3s ease, stroke .3s ease; }
 @keyframes pt-art-drive { 0%,100% {transform:translateX(0)} 45% {transform:translateX(4px)} }
 @keyframes pt-art-cold { from {transform:rotate(0deg)} to {transform:rotate(60deg)} }

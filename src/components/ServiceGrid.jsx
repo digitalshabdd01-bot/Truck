@@ -7,6 +7,7 @@ export const freightServices=[
  ['Expedited','Time-sensitive freight transportation designed around urgent delivery requirements, responsive planning and priority coordination.','expedited']
 ]
 export function FreightServiceIcon({kind}){
+ if(kind==='cold') return <img className="pt-service-art pt-art-cold" src="/images/refrigerated-service.png" alt="" aria-hidden="true" />
  return <svg className={'pt-service-art pt-art-'+kind} viewBox="0 0 112 112" width="112" height="112" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <rect className="pt-icon-panel" x="7" y="7" width="98" height="98" rx="27" fill="#f1f4fb" stroke="#dce3f1" strokeWidth="1.5"/>
   <path d="M20 29V24Q20 20 24 20H35M77 92H88Q92 92 92 88V83" stroke="#d60000" strokeWidth="2.5" strokeLinecap="round"/>
@@ -25,14 +26,20 @@ export function FreightServiceIcon({kind}){
      <path d="M37 51L45 47L53 51V60L45 64L37 60ZM37 51L45 55L53 51M45 55V64" stroke="white" strokeWidth="1.8"/>
     </g>
    </>:kind==='cold'?<>
-    <circle cx="48" cy="56" r="25" fill="#071764"/>
-    <g className="pt-icon-motion" stroke="white" strokeWidth="2.8">
-     <path d="M48 36V76M31 46L65 66M31 66L65 46M42 40L48 46L54 40M42 72L48 66L54 72M34 53L40 51L38 44M58 68L56 61L62 59M34 59L40 61L38 68M58 44L56 51L62 53"/>
+    <g className="pt-icon-motion">
+     <path d="M19 76H92" stroke="#071764" strokeWidth="3" strokeLinecap="round"/>
+     <rect x="20" y="38" width="49" height="35" rx="4" fill="#071764"/>
+     <path d="M69 48H80L91 61V73H69Z" fill="#d60000"/>
+     <path d="M74 52H79L86 60H74Z" fill="white"/>
+     <path d="M25 43H64M25 68H64" stroke="#6074ad" strokeWidth="2"/>
+     <circle cx="34" cy="76" r="6" fill="white" stroke="#071764" strokeWidth="3"/>
+     <circle cx="48" cy="76" r="6" fill="white" stroke="#071764" strokeWidth="3"/>
+     <circle cx="81" cy="76" r="6" fill="white" stroke="#071764" strokeWidth="3"/>
+     <g stroke="white" strokeWidth="2.4" strokeLinecap="round">
+      <path d="M44 48V64M37 52L51 60M37 60L51 52M40 49L44 53L48 49M40 63L44 59L48 63"/>
+     </g>
     </g>
-    <path d="M76 38A7 7 0 0 1 90 38V65A11 11 0 1 1 76 65Z" fill="white" stroke="#d60000" strokeWidth="2.7"/>
-    <path d="M83 47V72" stroke="#d60000" strokeWidth="4"/>
-    <circle cx="83" cy="73" r="5" fill="#d60000"/>
-    <path d="M90 46H95M90 55H95" stroke="#d60000" strokeWidth="2"/>
+    <path d="M17 43H23M15 52H21" stroke="#d60000" strokeWidth="2.5" strokeLinecap="round"/>
    </>:kind==='dedicated'?<>
     <path d="M56 27L81 37V57C81 72 71 82 56 89C41 82 31 72 31 57V37Z" fill="#071764"/>
     <path d="M56 33L75 41V57C75 68 68 77 56 83C44 77 37 68 37 57V41Z" stroke="#8999c2" strokeWidth="1.5"/>
