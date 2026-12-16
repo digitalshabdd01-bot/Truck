@@ -29,7 +29,7 @@ export function SolutionsSlider(){
  },[]);
  function syncActive(){const el=rail.current;if(!el)return;const cards=Array.from(el.children);setActive(cards.reduce((best,card,i)=>Math.abs(card.offsetLeft-cards[0].offsetLeft-el.scrollLeft)<Math.abs(cards[best].offsetLeft-cards[0].offsetLeft-el.scrollLeft)?i:best,0))}
  return <section className="pth-solutions pth-services-v2" aria-labelledby="pth-solutions-title"><style>{`
-.pth-services-v2 .pth-service-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:stretch;overflow:visible;scroll-snap-type:none;padding:12px 0 24px}
+.pth-services-v2 .pth-service-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;align-items:stretch;overflow:visible;scroll-snap-type:none;padding:12px 0 24px}
 .pth-services-v2 .pth-service-card{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;width:100%;box-sizing:border-box;gap:0;background:#fff;padding:28px 22px;border:1px solid #e4e8f1;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.10);transition:box-shadow .25s,transform .25s}
 .pth-services-v2 .pt-freight-badge{width:112px;height:112px;margin:0 auto 20px;transition:transform .25s ease}
 .pth-services-v2 .pt-freight-badge svg{display:block;width:100%;height:100%}
