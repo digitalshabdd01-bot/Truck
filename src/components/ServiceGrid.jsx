@@ -1,7 +1,7 @@
 import './FreightServiceIcons.css'
 export const freightServices=[
  ['Dry Van','Secure, dependable enclosed-trailer transportation for general freight, retail inventory and scheduled commercial shipments.','dry'],
- ['Refrigerated','Temperature-controlled transportation for sensitive freight, with equipment and handling aligned to cold-chain requirements.','cold'],
+ ['Temperature Control Heaters Service','Temperature-controlled transportation for sensitive freight, with equipment and handling aligned to cold-chain requirements.','cold'],
  ['Dedicated','Consistent equipment and route support for businesses requiring dependable freight capacity and scheduled deliveries.','dedicated'],
  ['Logistics','Integrated logistics coordination aligning route planning, equipment and shipment communication with your supply chain priorities.','logistics'],
  ['Expedited','Time-sensitive freight transportation designed around urgent delivery requirements, responsive planning and priority coordination.','expedited']
